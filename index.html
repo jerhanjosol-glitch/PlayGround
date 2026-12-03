@@ -1,125 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24193f"><title>Moonberry Quest ✦</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#24193f"><title>Moonberry Quest 3D ✦</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff9bb5'/%3E%3Cpath d='M38 10a22 22 0 1 0 16 34A24 24 0 1 1 38 10Z' fill='%23fff3b0'/%3E%3C/svg%3E">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
-:root{--ink:#302348;--cream:#fffaf1;--pink:#ff8fab;--lilac:#a992fa;--mint:#b8f2d5}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#574484 0,#241a3e 55%,#19142e 100%);color:var(--cream);font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}.app{width:min(1100px,100%)}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 6px 15px}.brand{font:600 23px Fredoka,sans-serif;letter-spacing:.3px;display:flex;align-items:center;gap:10px}.brand-mark{width:37px;height:37px;border-radius:13px;background:linear-gradient(145deg,#ffd580,#ff8fab);display:grid;place-items:center;box-shadow:0 5px 20px #ff8fab44;color:#50385c;font-size:21px}.made-for{font-size:12px;color:#c9bddc;letter-spacing:.07em;text-transform:uppercase}.game-shell{position:relative;border:1px solid #ffffff25;border-radius:24px;padding:10px;background:linear-gradient(135deg,#ffffff22,#ffffff08);box-shadow:0 32px 90px #0e092777,0 5px 25px #100c2366;overflow:hidden}.canvas-wrap{position:relative;overflow:hidden;border-radius:17px;background:#a7d9ee;aspect-ratio:16/9;min-height:360px}.canvas-wrap canvas{display:block;width:100%;height:100%;image-rendering:auto}.hud{position:absolute;inset:15px 17px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:2}.hud-left{display:flex;gap:9px;align-items:center}.pill{background:#33284dbb;border:1px solid #ffffff35;backdrop-filter:blur(8px);border-radius:14px;padding:8px 13px;color:white;font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:0 4px 15px #27194233}.health{display:flex;gap:3px;font-size:15px;letter-spacing:-2px}.hud-right{display:flex;gap:8px}.hud-icon{pointer-events:auto;border:1px solid #ffffff35;background:#33284dbb;color:white;border-radius:12px;width:38px;height:38px;font-size:17px;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}.hud-icon:hover{background:#57447c;transform:translateY(-2px)}.screen{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:linear-gradient(90deg,#231a3a99,#231a3a44,#231a3a99);transition:opacity .3s}.screen.hidden{opacity:0;pointer-events:none}.card{width:min(440px,90%);text-align:center;padding:27px 30px 24px;border:1px solid #fff9;border-radius:25px;background:linear-gradient(150deg,#fffaf1f2,#fff1f4ef);color:var(--ink);box-shadow:0 20px 60px #24143d66;position:relative;overflow:hidden}.card:before{content:'';position:absolute;inset:-60% -20% auto;height:140px;background:#ffd6e166;filter:blur(35px);pointer-events:none}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:#b276a4;position:relative}.card h1{font:600 clamp(33px,5vw,47px)/.98 Fredoka,sans-serif;margin:9px 0 10px;letter-spacing:-.03em;position:relative}.card p{font-size:13px;line-height:1.55;color:#685d77;margin:0 auto 17px;max-width:330px;position:relative}.btn{border:0;border-radius:15px;background:linear-gradient(135deg,#ff90ad,#f177aa);color:white;font:600 17px Fredoka,sans-serif;padding:13px 27px;box-shadow:0 7px 18px #ee739b55;cursor:pointer;transition:transform .18s,filter .18s;position:relative}.btn:hover{transform:translateY(-2px) scale(1.02);filter:saturate(1.12)}.tiny{font-size:10px!important;margin:13px 0 0!important;color:#91869e!important}.level-name{font:600 21px Fredoka,sans-serif}.toast{position:absolute;top:75px;left:50%;transform:translate(-50%,-10px);opacity:0;background:#34254fe8;border:1px solid #ffffff40;border-radius:20px;padding:9px 16px;font-size:12px;font-weight:700;transition:.3s;pointer-events:none;z-index:4;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.touch-controls{position:absolute;inset:auto 15px 14px;display:none;justify-content:space-between;align-items:end;z-index:2;pointer-events:none}.touch-group{display:flex;gap:9px;pointer-events:auto}.touch-btn{width:53px;height:53px;border-radius:17px;border:1px solid #fff9;background:#3d3158a8;color:white;font-size:23px;backdrop-filter:blur(7px);touch-action:none;box-shadow:0 4px 12px #17112644}.touch-btn:active{background:#ef80a8}.footer{display:flex;justify-content:space-between;align-items:center;margin:12px 7px 0;color:#c7bad6;font-size:11px}.controls{display:flex;align-items:center;gap:12px}.key{padding:4px 7px;border-radius:6px;border:1px solid #ffffff30;background:#ffffff0b;color:#eee6f5;font-weight:700;font-size:10px;margin-right:3px}.sound{color:#d7c8e8;font-size:11px}.sound-toggle{cursor:pointer}.game-over .card h1{color:#e989a9}
-@media(max-width:700px){body{padding:12px;align-items:flex-start}.app{margin:auto 0}.topbar{margin-bottom:10px}.brand{font-size:20px}.made-for{font-size:9px}.game-shell{padding:6px;border-radius:18px}.canvas-wrap{min-height:0;aspect-ratio:16/9}.hud{inset:10px 10px auto}.pill{padding:7px 10px;font-size:10px}.hud-icon{width:34px;height:34px}.footer{font-size:10px;flex-wrap:wrap;gap:8px}.controls{display:none}.touch-controls{display:flex}.card{padding:22px 18px}.card p{font-size:12px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#24193f;color:#fff;font-family:'DM Sans',sans-serif}.app{width:100%;height:100%;position:relative}.brandbar{position:absolute;z-index:5;top:18px;left:24px;display:flex;align-items:center;gap:10px;font:700 22px Fredoka,sans-serif;text-shadow:0 2px 12px #32234a}.brand{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ffd580,#ff8fab);color:#50385c}.hud{position:absolute;z-index:5;top:18px;right:22px;display:flex;gap:8px}.pill{height:40px;border:1px solid #ffffff42;border-radius:14px;background:#33284dbb;backdrop-filter:blur(10px);display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:800;box-shadow:0 5px 18px #21163944}.hud button{width:40px;color:white;cursor:pointer}.screen{position:absolute;z-index:10;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#2b234a66,#19142e55);backdrop-filter:blur(3px);transition:.25s}.screen.hidden{opacity:0;pointer-events:none}.card{width:min(440px,calc(100% - 32px));text-align:center;border-radius:28px;background:#fffaf8;color:#382b50;padding:34px 28px 26px;box-shadow:0 30px 90px #110d2d66}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#a36e91;font-weight:800}.card h1{font:700 58px/0.88 Fredoka,sans-serif;margin:18px 0 20px}.card p{color:#756684;line-height:1.55}.card b{color:#9d637f}.btn{border:0;border-radius:15px;background:linear-gradient(135deg,#ff9cb7,#f39cc7);color:white;font:800 15px 'DM Sans';padding:15px 26px;cursor:pointer;box-shadow:0 12px 28px #d8759c55}.tiny{font-size:11px!important}.toast{position:absolute;z-index:7;left:50%;top:82px;transform:translate(-50%,-12px);background:#fff8ef;color:#59435e;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:800;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.touch{display:none;position:absolute;z-index:6;inset:auto 18px 18px;justify-content:space-between}.touch-group{display:flex;gap:10px}.touch button{width:58px;height:58px;border-radius:50%;border:1px solid #ffffff55;background:#33284daa;color:white;font-size:21px;touch-action:none}.touch button:last-child{background:#a777aadd}.progress{position:absolute;z-index:5;left:0;right:0;bottom:0;height:7px;background:#ffffff33}.progress i{display:block;height:100%;width:0;background:#ffd580;box-shadow:0 0 14px #ffe69b}@media(max-width:760px){.brandbar{top:10px;left:12px;font-size:16px}.brand{width:34px;height:34px}.hud{top:10px;right:10px}.pill.level{display:none}.hud .pill:not(.level){height:34px}.hud button{width:34px;height:34px}.touch{display:flex}.card h1{font-size:43px}.card{padding:26px 20px}.toast{top:58px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="topbar"><div class="brand"><span class="brand-mark">✦</span> Moonberry Quest</div><div class="made-for">a little adventure for my favorite human ♡</div></header>
-  <main class="game-shell"><div class="canvas-wrap">
-    <canvas id="game" aria-label="Moonberry Quest game"></canvas>
-    <div class="hud"><div class="hud-left"><div class="pill" id="levelPill">✧ Starfall Meadow</div><div class="pill health" id="health">♡♡♡</div><div class="pill" id="score">✦ 0 / 5</div></div><div class="hud-right"><button class="hud-icon" id="pauseBtn" aria-label="Pause">Ⅱ</button><button class="hud-icon sound-toggle" id="soundBtn" aria-label="Toggle sound">♫</button></div></div>
-    <div class="toast" id="toast">A little sparkle!</div>
-    <div class="touch-controls"><div class="touch-group"><button class="touch-btn" data-key="left">←</button><button class="touch-btn" data-key="right">→</button></div><div class="touch-group"><button class="touch-btn" data-key="attack">✦</button><button class="touch-btn" data-key="jump">↑</button></div></div>
-    <div class="screen" id="screen"><div class="card" id="card"><div class="eyebrow">A dreamy little action game</div><h1>Moonberry<br>Quest</h1><p>Help <b>Peach</b>, a tiny moon mage, gather lost dream stars and bring the night sky back to life.</p><button class="btn" id="startBtn">Begin our adventure&nbsp; ✧</button><p class="tiny">Move with ← → · Jump with SPACE · Sparkle blast with X</p></div></div>
-  </div></main>
-  <footer class="footer"><span>Made of moonlight, courage & a little bit of magic ♡</span><span class="controls"><span><b class="key">←</b><b class="key">→</b> move</span><span><b class="key">SPACE</b> jump</span><span><b class="key">X</b> sparkle</span></span><span>3 tiny worlds · 1 big heart</span></footer>
+  <div class="brandbar"><div class="brand">✦</div><span>Moonberry Quest</span></div>
+  <div class="hud"><div class="pill level" id="levelPill">✧ Starfall Meadow</div><div class="pill" id="hearts">♥ ♥ ♥</div><div class="pill" id="score">✦ 0 / 5</div><button class="pill" id="soundBtn">♫</button></div>
+  <div class="toast" id="toast">A wish comes true!</div>
+  <div class="screen" id="screen"><div class="card" id="card"><div class="eyebrow">A dreamy 3D adventure</div><h1>Moonberry<br>Quest</h1><p>Guide <b>Peach</b> through three moonlit worlds and gather every dream star.</p><button class="btn" id="startBtn">Begin the adventure ✧</button><p class="tiny">WASD / arrows to move · SPACE to jump · X to sparkle · drag to look</p></div></div>
+  <div class="touch"><div class="touch-group"><button data-key="left">←</button><button data-key="right">→</button></div><div class="touch-group"><button data-key="attack">✦</button><button data-key="jump">↑</button></div></div>
+  <div class="progress"><i id="progress"></i></div>
 </div>
-<script>
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const W=960,H=540,ground=435;
-canvas.width=W;canvas.height=H;
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+
 const worlds=[
- {name:'Starfall Meadow',sky:['#91d5ef','#f9c9da'],hill:'#acd9c2',hill2:'#81c6b7',land:'#84bd91',accent:'#ffcf73',moon:'☾',length:2140},
- {name:'Cloudberry Woods',sky:['#b8c5f6','#f5c2df'],hill:'#c1b6e9',hill2:'#9b91d3',land:'#a9a0d8',accent:'#ffd18b',moon:'☽',length:2280},
- {name:'Lullaby Castle',sky:['#354d8b','#d789b4'],hill:'#746bb0',hill2:'#514b88',land:'#625c9b',accent:'#ffd580',moon:'☾',length:2420}
+ {name:'Starfall Meadow',sky0:'#91d5ef',sky1:'#f6bfd2',ground:'#85c39e',land:'#5da58a',accent:'#ffd580'},
+ {name:'Cloudberry Woods',sky0:'#b1c0ef',sky1:'#efbfd9',ground:'#a8a2d8',land:'#7c78b2',accent:'#ffe09a'},
+ {name:'Lullaby Castle',sky0:'#354d8b',sky1:'#d789b4',ground:'#7771aa',land:'#504c82',accent:'#ffd580'}
 ];
 const layouts=[
- {stars:[300,590,880,1240,1660],foes:[500,1000,1450,1770],plats:[[245,345,120],[540,300,120],[790,350,120],[1110,310,130],[1360,355,130],[1590,290,130],[1840,345,120]]},
- {stars:[260,570,900,1280,1770],foes:[460,850,1320,1650,1930],plats:[[210,350,130],[490,300,120],[780,340,130],[1090,285,140],[1390,345,130],[1640,290,130],[1930,340,130]]},
- {stars:[320,650,990,1370,1830],foes:[520,920,1260,1640,2000],plats:[[270,345,130],[570,285,130],[870,330,130],[1200,280,140],[1510,340,130],[1790,280,130],[2080,330,130]]}
+ {length:68,stars:[12,22,34,47,59],foes:[18,31,43,55],plats:[[8,2,5],[20,3.8,5],[31,2.5,5],[42,4,5],[53,3,5],[61,4.5,5]]},
+ {length:76,stars:[11,24,36,51,67],foes:[16,28,39,58,69],plats:[[7,2.5,5],[18,4,5],[29,3,6],[41,5,5],[53,3.5,5],[62,5,5],[69,3,5]]},
+ {length:82,stars:[13,27,40,57,73],foes:[20,32,47,61,76],plats:[[9,3,5],[21,4.5,5],[34,3.2,6],[47,5,5],[58,3.5,5],[68,5,5],[75,3.2,5]]}
 ];
-let level=0,mode='title',last=0,camera=0,score=0,lives=3,player,stars=[],foes=[],shots=[],particles=[],keys={},soundOn=true,toastTimer=0,invuln=0;
-const rand=(a,b)=>a+Math.random()*(b-a), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-function newPlayer(){return{x:70,y:ground-54,vx:0,vy:0,w:34,h:48,face:1,on:false,walk:0}}
-function setupLevel(){let d=layouts[level];player=newPlayer();camera=0;score=0;stars=d.stars.map((x,i)=>({x,y:[330,275,315,265,305][i],got:false,phase:i}));foes=d.foes.map((x,i)=>({x,y:ground-32,home:x,dir:i%2? -1:1,alive:true,phase:i}));shots=[];particles=[];updateHUD()}
+
+const app=document.querySelector('.app'),scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2('#d8c2de',.012);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;app.prepend(renderer.domElement);
+renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,500);camera.position.set(-8,7,12);
+scene.add(new THREE.HemisphereLight('#fff2d9','#75699c',2));const sun=new THREE.DirectionalLight('#fff0d2',3);sun.position.set(-12,24,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-20;scene.add(sun);
+
+let level=0,mode='title',lives=3,player,stars=[],foes=[],shots=[],worldObjects=[],keys={},onGround=false,vy=0,invuln=0,sound=true,audio;
+const clock=new THREE.Clock(),cameraYaw=new THREE.Group();let dragStart=null,lastYaw=0;
+renderer.domElement.addEventListener('pointerdown',e=>{dragStart=e.clientX});window.addEventListener('pointermove',e=>{if(dragStart!==null){lastYaw+=(e.clientX-dragStart)*.004;dragStart=e.clientX}});window.addEventListener('pointerup',()=>dragStart=null);
+
+function mat(c,rough=.7){return new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:.05})}
+function mesh(geo,ma,x=0,y=0,z=0){const m=new THREE.Mesh(geo,ma);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;worldObjects.push(m);scene.add(m);return m}
+function makeStar(){const shape=new THREE.Shape();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?.28:.62;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y)}shape.closePath();const m=new THREE.ExtrudeGeometry(shape,{depth:.18,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2});m.center();return m}
+function makePeach(){const g=new THREE.Group();const add=(geo,ma,y=0,scale=[1,1,1])=>{const m=new THREE.Mesh(geo,ma);m.position.y=y;m.scale.set(...scale);m.castShadow=true;g.add(m);return m};
+ add(new THREE.SphereGeometry(.62,24,18),mat('#ffdcb9',.8),2.15,[1,1.05,.95]);add(new THREE.SphereGeometry(.68,24,18),mat('#f2a08e'),1.92,[1.05,.75,.8]);add(new THREE.CapsuleGeometry(.42,.55,6,12),mat('#ffadc1'),.72,[1,.9,.7]);
+ const hair=mat('#eb92a4');add(new THREE.SphereGeometry(.08,10,8),hair,2.32,[-.25,.5,.62]);add(new THREE.SphereGeometry(.08,10,8),hair,2.32,[.25,.5,.62]);
+ const eye=mat('#49344f');add(new THREE.SphereGeometry(.055,8,8),eye,2.12,[-.22,.65,.62]);add(new THREE.SphereGeometry(.055,8,8),eye,2.12,[.22,.65,.62]);
+ add(new THREE.CapsuleGeometry(.12,.5,5,8),mat('#8a6685'),-.08,[-1,.7,.7]);add(new THREE.CapsuleGeometry(.12,.5,5,8),mat('#8a6685'),-.08,[1,.7,.7]);g.userData.legs=[];return g}
+function makeFoe(){const g=new THREE.Group();const purple=mat(level===1?'#bd8be0':'#ba91c9');const puff=mat('#f6d8ee');for(const p of [[-.35,.55,0,.38],[.35,.55,0,.38],[0,.65,.05,.48]]){const m=new THREE.Mesh(new THREE.SphereGeometry(p[3],16,12),puff);m.position.set(p[0],p[1],p[2]);m.castShadow=true;g.add(m)}const body=new THREE.Mesh(new THREE.SphereGeometry(.65,18,12),purple);body.scale.y=.65;body.position.y=.35;body.castShadow=true;g.add(body);return g}
+function clearWorld(){worldObjects.forEach(o=>scene.remove(o));worldObjects=[];stars=[];foes=[];shots=[]}
+function setupLevel(){clearWorld();const w=worlds[level],d=layouts[level];scene.fog.color=new THREE.Color(w.sky1);
+ scene.background=new THREE.Color(w.sky0);
+ const ground=new THREE.Mesh(new THREE.BoxGeometry(d.length+20,.8,18),mat(w.ground));ground.position.set(d.length/2,-.45,0);ground.receiveShadow=true;scene.add(ground);worldObjects.push(ground);
+ for(let i=0;i<110;i++){const x=(i*7.13)% (d.length+10)-5,z=-7+(i*3.73)%14;if(i%3===0)mesh(new THREE.DodecahedronGeometry(.18,0),mat(i%2?'#ffe0ec':'#d8c8ff'),x,.05,z);}
+ d.plats.forEach(([x,y,w],i)=>{const p=mesh(new THREE.BoxGeometry(w,.45,3),mat(i%2?'#fff0ed':w.accent||'#d7c6e5'),x,y-.22,0);p.userData.platform=true});
+ stars=d.stars.map((x,i)=>{const s=mesh(makeStar(),mat(w.accent,.25),x,2.3+(i%2)*.8,0);s.userData.got=false;return s});
+ foes=d.foes.map((x,i)=>{const f=makeFoe();f.position.set(x,.1,0);f.userData={x,home:x,dir:i%2?-1:1,alive:true};scene.add(f);worldObjects.push(f);return f});
+ const portal=new THREE.Group();for(let i=0;i<2;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.25+i*.12,.08,10,32),mat(w.accent,.2));ring.position.z=i*.12;ring.rotation.x=.12;portal.add(ring)}portal.position.set(d.length-3,2.3,0);scene.add(portal);worldObjects.push(portal);
+ for(let i=0;i<18;i++){const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,1.8,8),mat('#796d70'));trunk.position.y=.9;tree.add(trunk);for(let j=0;j<4;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(.55,12,8),mat(j%2?'#f0afd1':'#cbb5eb'));puff.position.set(Math.cos(j*1.57)*.45,1.7+Math.sin(j*1.57)*.2,Math.sin(j*1.57)*.45);tree.add(puff)}tree.position.set(i*5-3,-.1,-5-(i%3)*2);tree.scale.setScalar(.8+(i%3)*.15);scene.add(tree);worldObjects.push(tree)}
+ player=makePeach();player.position.set(1,.1,0);scene.add(player);worldObjects.push(player);
+ updateHUD();camera.position.set(-8,7,12);lastYaw=0;
+}
+
+function updateHUD(){document.querySelector('#levelPill').textContent='✧ '+worlds[level].name;document.querySelector('#hearts').innerHTML='<span style="color:#ff9cb7">♥</span> '.repeat(lives)+'<span style="color:#ffffff55">♥</span> '.repeat(3-lives);document.querySelector('#score').textContent='✦ '+stars.filter(s=>!s.visible).length+' / 5';document.querySelector('#progress').style.width=(player?player.position.x/layouts[level].length*100:0)+'%'}
+function beep(freq=.1,d=.08){if(!sound)return;try{audio||(audio=new AudioContext());const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=440+freq*1000;g.gain.value=.04;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+function burst(p,c='#fff0a0',n=14){for(let i=0;i<n;i++){const q=mesh(new THREE.SphereGeometry(.05,6,4),mat(c,.2),p.x,p.y,p.z);q.userData.particle={vx:(Math.random()-0.5)*4,vy:Math.random()*3,vz:(Math.random()-0.5)*4,life:1}}}
+function jump(){if(mode==='play'&&onGround){vy=7.7;onGround=false;beep(.9,.1)}}
+function attack(){if(mode!=='play'||shots.length>4)return;const s=mesh(new THREE.SphereGeometry(.18,10,8),mat('#fff3a3',.15),player.position.x+Math.sign(player.scale.x)*.7,player.position.y+1.5,0);s.userData={vx:player.scale.x*11,life:1.3};shots.push(s);beep(1.2,.08)}
+function showCard(a,title,body,button,action,tiny=''){const c=document.querySelector('#card');c.innerHTML=`<div class="eyebrow">${a}</div><h1>${title}</h1><p>${body}</p><button class="btn">${button}</button>${tiny?`<p class="tiny">${tiny}</p>`:''}`;c.querySelector('button').onclick=action;document.querySelector('#screen').classList.remove('hidden')}
+function respawn(){lives--;updateHUD();if(lives<=0){mode='over';showCard('The dream is still yours','Soft landing','Your stars will wait for you.','Try again',()=>{lives=3;level=0;setupLevel();startGame()},'You are braver than you know.')}else{player.position.set(1,.1,0);vy=0;invuln=2;document.querySelector('#toast').textContent='A little heart goes a long way ♡';document.querySelector('#toast').classList.add('show');setTimeout(()=>document.querySelector('#toast').classList.remove('show'),1400)}}
+function startGame(){if(mode==='title'||mode==='over'||mode==='won'){if(mode==='title'||mode==='won'){level=0;lives=3;setupLevel()}}mode='play';document.querySelector('#screen').classList.add('hidden');clock.getDelta()}
+function finishLevel(){if(level<2){level++;setupLevel();mode='transition';showCard('A new dream blooms',worlds[level].name,'Every star is safe. A new little world awaits.','Step into the next world',()=>{mode='play';document.querySelector('#screen').classList.add('hidden');clock.getDelta()})}else{mode='won';showCard('You lit up the sky','Moonberry Quest','Every dream star is home again. Peach loved adventuring with you.','Play again',()=>{level=0;lives=3;setupLevel();startGame()},'THE END · WITH SO MUCH LOVE')}}
+
+document.querySelector('#startBtn').onclick=startGame;document.querySelector('#soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'♫':'♩'};
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','a'].includes(k))keys.left=true;if(['arrowright','d'].includes(k))keys.right=true;if([' ','arrowup','w'].includes(k)&&!keys.jump){jump();keys.jump=true}if(['x','z'].includes(k)&&!keys.attack){attack();keys.attack=true}});window.addEventListener('keyup',e=>{const k=e.key.toLower();if(['arrowleft','a'].includes(k))keys.left=false;if(['arrowright','d'].includes(k))keys.right=false;if([' ','arrowup','w'].includes(k))keys.jump=false;if(['x','z'].includes(k))keys.attack=false});
+document.querySelectorAll('.touch button').forEach(b=>{const k=b.dataset.key;const down=e=>{e.prevent();if(k==='jump')jump();else if(k==='attack')attack();else keys[k]=true};b.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{if(k==='left'||k==='right')keys[k]=false}))});
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
 setupLevel();
-function updateHUD(){document.getElementById('levelPill').textContent='✧ '+worlds[level].name;document.getElementById('health').textContent='♡'.repeat(lives)+'♡'.repeat(Math.max(0,3-lives)).split('').map((_,i)=>i<3-lives?'♡':'').join('');document.getElementById('health').innerHTML=''.padEnd(lives,'<span style="color:#ff9cb7">♥</span>').padEnd(3,'<span style="color:#ffffff66">♡</span>');document.getElementById('score').textContent=`✦ ${stars.filter(s=>s.got).length} / 5`}
-function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');toastTimer=1.5}
-function beep(freq=660,dur=.1,type='sine'){if(!soundOn)return;try{let ac=beep.ac||(beep.ac=new AudioContext()),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.055,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
-function burst(x,y,color,n=12){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-130,130),vy:rand(-180,50),life:rand(.35,.8),max:.8,color,size:rand(2,5)})}
-function startGame(){if(mode==='title'){level=0;lives=3;setupLevel()}mode='play';document.getElementById('screen').classList.add('hidden');last=performance.now()}
-function attack(){if(mode!=='play')return;if(shots.length>3)return;shots.push({x:player.x+player.face*23,y:player.y+22,vx:player.face*410,life:1.2});beep(740,.08,'triangle')}
-function jump(){if(mode==='play'&&player.on){player.vy=-525;player.on=false;beep(390,.1)}}
-function pressed(k){if(k==='left'||k==='right'||k==='jump'||k==='attack')keys[k]=true}
-function released(k){keys[k]=false}
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','a'].includes(k)){pressed('left');e.preventDefault()}if(['arrowright','d'].includes(k)){pressed('right');e.preventDefault()}if([' ','arrowup','w'].includes(k)){if(!keys.jump)jump();pressed('jump');e.preventDefault()}if(k==='x'||k==='z'){if(!keys.attack)attack();pressed('attack')}if(k==='escape'||k==='p'){togglePause()}});
-window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(['arrowleft','a'].includes(k))released('left');if(['arrowright','d'].includes(k))released('right');if([' ','arrowup','w'].includes(k))released('jump');if(k==='x'||k==='z')released('attack')});
-document.querySelectorAll('.touch-btn').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(k==='jump')jump();if(k==='attack')attack();pressed(k)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>released(k)))});
-document.getElementById('startBtn').onclick=startGame;
-document.getElementById('pauseBtn').onclick=togglePause;
-document.getElementById('soundBtn').onclick=()=>{soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'♫':'♩';if(soundOn)beep(580,.1)};
-function togglePause(){if(mode==='play'){mode='pause';showCard('Taking a tiny pause','Breathe in the moonlight. Your adventure will be right here when you’re ready.','Keep playing ✧',()=>{mode='play';document.getElementById('screen').classList.add('hidden');last=performance.now()})}else if(mode==='pause'){mode='play';document.getElementById('screen').classList.add('hidden')}}
-function showCard(eyebrow,title,body,button,action,tiny=''){let c=document.getElementById('card');c.innerHTML=`<div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${body}</p><button class="btn" id="modalAction">${button}</button>${tiny?`<p class="tiny">${tiny}</p>`:''}`;document.getElementById('modalAction').onclick=action;document.getElementById('screen').classList.remove('hidden')}
-function respawn(){lives--;updateHUD();burst(player.x+camera,player.y,'#ff9bb5',20);if(lives<=0){mode='over';showCard('The dream is still yours','A soft landing, little moon mage. The stars will be waiting whenever you are.','Try again ♡',()=>{lives=3;level=0;setupLevel();startGame()},'','You are braver than you know.')}else{player=newPlayer();camera=0;invuln=1.6;showToast('A little heart goes a long way ♡')}}
-function finishLevel(){if(level<2){level++;setupLevel();showCard('A new dream blooms',`Welcome to <span class="level-name">${worlds[level].name}</span>`,`You found every dream star! A new little world is waiting just ahead.`,'Step into the next world ✧',()=>{mode='play';document.getElementById('screen').classList.add('hidden');last=performance.now()})}else{mode='won';showCard('You lit up the whole sky!','Every dream star is home again. Peach says her favorite part was adventuring with you. ♡','Play our story again',()=>{level=0;lives=3;setupLevel();startGame()},'','THE END · WITH SO MUCH LOVE')}}
-function rr(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-function cloud(x,y,s,a=.7){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff9f5';ctx.beginPath();ctx.ellipse(x,y,s*1.1,s*.35,0,0,7);ctx.ellipse(x-s*.35,y-s*.13,s*.42,s*.38,0,0,7);ctx.ellipse(x+s*.05,y-s*.28,s*.47,s*.5,0,0,7);ctx.ellipse(x+s*.42,y-s*.1,s*.38,s*.31,0,0,7);ctx.fill();ctx.restore()}
-function drawBackground(t){let w=worlds[level],g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,w.sky[0]);g.addColorStop(1,w.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // dreamy moon and twinkling sky
- ctx.save();ctx.globalAlpha=.9;let mx=790-(level*18),my=93;ctx.shadowColor='#fff4c4';ctx.shadowBlur=28;ctx.fillStyle=level===2?'#ffe6b4':'#fff4d5';ctx.beginPath();ctx.arc(mx,my,35,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle=w.sky[0];ctx.beginPath();ctx.arc(mx+14,my-10,32,0,Math.PI*2);ctx.fill();ctx.restore();
- for(let i=0;i<34;i++){let x=(i*173+31-camera*.12)%1020,y=28+(i*79%205),tw=.45+Math.sin(t*.002+i*3)*.35;ctx.globalAlpha=tw;ctx.fillStyle=i%4?'#fff':'#ffe6a5';ctx.beginPath();ctx.arc(x<0?x+1020:x,y,1+(i%3)*.55,0,7);ctx.fill()}ctx.globalAlpha=1;
- cloud((140-camera*.17%1120),110,53,.67);cloud((480-camera*.12%1090),155,40,.54);cloud((950-camera*.14%1140),91,46,.58);
- ctx.fillStyle=w.hill;ctx.beginPath();ctx.moveTo(0,390);for(let x=0;x<=W+20;x+=20)ctx.lineTo(x,322+Math.sin((x+camera*.18)/125)*23+Math.sin((x+camera*.18)/54)*8);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
- ctx.fillStyle=w.hill2;ctx.beginPath();ctx.moveTo(0,419);for(let x=0;x<=W+20;x+=20)ctx.lineTo(x,365+Math.sin((x+camera*.33)/94)*20+Math.cos((x+camera*.33)/43)*8);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.033),t=clock.elapsedTime;if(mode==='play'){const d=layouts[level];let vx=0;if(keys.left)vx-=1;if(keys.right)vx+=1;if(vx){player.position.x+=vx*5.2*dt;player.scale.x=vx>0?1:-1;player.rotation.z=Math.sin(t*10)*.04}player.position.x=clamp(player.position.x,0,d.length-2);
+ vy-=16*dt;player.position.y+=vy*dt;if(player.position.y<=.1){player.position.y=.1;vy=0;onGround=true}d.plats.forEach(([x,y,w])=>{if(vy<=0&&player.position.x>x-w/2-.35&&player.position.x<x+w/2+.35&&player.position.y>=y-.05&&player.position.y<y+.5){player.position.y=y+.1;vy=0;onGround=true}});
+ stars.forEach(s=>{if(s.visible){s.rotation.y+=dt*2;s.position.y+=Math.sin(t*2+s.position.x)*dt*.35;if(player.position.distanceTo(s.position)<1.2){s.visible=false;burst(s.position);beep(.8,.12);document.querySelector('#score').textContent='✦ '+stars.filter(q=>!q.visible).length+' / 5'}}});
+ foes.forEach(f=>{if(!f.userData.alive)return;f.position.x+=f.userData.dir*1.15*dt;if(Math.abs(f.position.x-f.userData.home)>3)f.userData.dir*=-1;f.rotation.z=Math.sin(t*5+f.position.x)*.08;if(invuln<=0&&player.position.distanceTo(f.position)<1.15){respawn()}});
+ shots.forEach(s=>{s.position.x+=s.userData.vx*dt;s.userData.life-=dt;foes.forEach(f=>{if(f.userData.alive&&s.position.distanceTo(f.position)<1){f.userData.alive=false;f.visible=false;s.userData.life=0;burst(f.position,'#e7b5ee',12)}});s.position.y+=Math.sin(t*12)*dt*.5});shots=shots.filter(s=>{if(s.userData.life<=0||s.position.x<0||s.position.x>layouts[level].length){scene.remove(s);worldObjects=worldObjects.filter(o=>o!==s);return false}return true});
+ invuln=Math.max(0,invuln-dt);if(invuln>0&&Math.floor(t*12)%2===0)player.visible=false;else player.visible=true;
+ if(player.position.y<-3)respawn();if(player.position.x>d.length-4){if(stars.every(s=>!s.visible))finishLevel();else if(!window.gateWarn){document.querySelector('#toast').textContent='The dream gate needs every star ✦';document.querySelector('#toast').classList.add('show');setTimeout(()=>document.querySelector('#toast').classList.remove('show'),1600);window.gateWarn=true}}else window.gateWarn=false;
+ document.querySelector('#progress').style.width=(player.position.x/d.length*100)+'%';
+ }
+ worldObjects.forEach(o=>{if(o.userData.particle){const p=o.userData.particle;o.position.x+=p.vx*dt;o.position.y+=p.vy*dt;o.position.z+=p.vz*dt;p.vy-=5*dt;p.life-=dt;if(p.life<=0){scene.remove(o);worldObjects=worldObjects.filter(q=>q!==o)}}});
+ stars.forEach(s=>{if(s.visible){s.rotation.z=Math.sin(t*2+s.position.x)*.12}});
+ const target=new THREE.Vector3(player.position.x,2.2,0);const desired=new THREE.Vector3(player.position.x-8,7,11);desired.applyAxisAngle(new THREE.Vector3(0,1,0),lastYaw);desired.y=7;camera.position.lerp(desired,.06);camera.lookAt(target);
+ renderer.render(scene,camera);
 }
-function drawFlower(x,y,s,col){ctx.save();ctx.translate(x,y);ctx.strokeStyle='#529474';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-3,-8,0,-15*s);ctx.stroke();ctx.fillStyle='#ffe28e';ctx.beginPath();ctx.arc(0,-16*s,2.4*s,0,7);ctx.fill();ctx.fillStyle=col;for(let i=0;i<5;i++){let a=i*Math.PI*2/5;ctx.beginPath();ctx.ellipse(Math.cos(a)*4*s,-16*s+Math.sin(a)*4*s,3*s,4*s,a,0,7);ctx.fill()}ctx.restore()}
-function drawFoe(x,y,t,i){ctx.save();ctx.translate(x,y);ctx.shadowColor='#44335444';ctx.shadowBlur=7;ctx.fillStyle=level===1?'#bd8be0':'#b989c9';ctx.beginPath();ctx.ellipse(0,17,20,14,0,0,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle=level===1?'#f7d8ff':'#f6d5f2';ctx.beginPath();ctx.arc(-9,8,11,0,7);ctx.arc(4,4,14,0,7);ctx.arc(12,11,9,0,7);ctx.fill();ctx.fillStyle='#594667';let blink=Math.sin(t*.004+i*5)>0.98;ctx.beginPath();if(blink){ctx.moveTo(-6,13);ctx.lineTo(-2,13)}else ctx.ellipse(-4,12,1.7,2.4,0,0,7);ctx.fill();ctx.beginPath();if(blink){ctx.moveTo(6,13);ctx.lineTo(10,13)}else ctx.ellipse(8,12,1.7,2.4,0,0,7);ctx.fill();ctx.strokeStyle='#bd778d';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(2,17,3,0,Math.PI);ctx.stroke();ctx.fillStyle='#ff9fba';ctx.globalAlpha=.6;ctx.beginPath();ctx.ellipse(-10,17,3,1.5,0,0,7);ctx.ellipse(13,17,3,1.5,0,0,7);ctx.fill();ctx.restore()}
-function drawPlayer(x,y,t){ctx.save();ctx.translate(x+17,y+24);let bob=player.on?Math.sin(player.walk)*1.5:0;ctx.translate(0,bob);if(invuln>0&&Math.floor(t/90)%2===0)ctx.globalAlpha=.45;
- // little cape and legs
- ctx.fillStyle='#bd77ac';ctx.beginPath();ctx.moveTo(-10,7);ctx.quadraticCurveTo(-23,17,-15,24);ctx.lineTo(-5,17);ctx.fill();ctx.fillStyle='#49345a';ctx.beginPath();ctx.ellipse(-7,20,5,3,0,0,7);ctx.ellipse(7,20,5,3,0,0,7);ctx.fill();
- // dress, body and arms
- ctx.fillStyle='#ffabc0';ctx.beginPath();ctx.moveTo(-8,1);ctx.quadraticCurveTo(0,-4,8,1);ctx.lineTo(13,16);ctx.quadraticCurveTo(0,21,-13,16);ctx.closePath();ctx.fill();ctx.fillStyle='#fff0e8';ctx.beginPath();ctx.arc(0,2,4,0,7);ctx.fill();ctx.strokeStyle='#f5b2b2';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,4);ctx.lineTo(-14,12);ctx.moveTo(9,4);ctx.lineTo(14,11);ctx.stroke();ctx.fillStyle='#ffe0b9';ctx.beginPath();ctx.arc(-14,12,3,0,7);ctx.arc(14,11,3,0,7);ctx.fill();
- // huge chibi head
- ctx.fillStyle='#ffdbbd';ctx.beginPath();ctx.ellipse(0,-8,16,17,0,0,7);ctx.fill();
- // swoopy peach hair
- let hair=ctx.createLinearGradient(-14,-25,12,4);hair.addColorStop(0,'#ffb4a1');hair.addColorStop(1,'#e982a7');ctx.fillStyle=hair;ctx.beginPath();ctx.arc(0,-11,16,Math.PI,Math.PI*2);ctx.quadraticCurveTo(18,-6,11,1);ctx.quadraticCurveTo(5,-3,5,-12);ctx.quadraticCurveTo(-1,-2,-9,-2);ctx.quadraticCurveTo(-15,-4,-16,-11);ctx.fill();
- // face
- ctx.fillStyle='#49344f';ctx.beginPath();ctx.ellipse(-6,-7,1.6,2.7,0,0,7);ctx.ellipse(6,-7,1.6,2.7,0,0,7);ctx.fill();ctx.strokeStyle='#bc6d79';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(0,-3,2.5,0,Math.PI);ctx.stroke();ctx.fillStyle='#ff9eae';ctx.globalAlpha=.68;ctx.beginPath();ctx.ellipse(-10,-2,3.2,1.8,0,0,7);ctx.ellipse(10,-2,3.2,1.8,0,0,7);ctx.fill();ctx.globalAlpha=1;
- // tiny moon clip
- ctx.fillStyle='#ffe899';ctx.font='13px serif';ctx.fillText('✦',8,-21);ctx.restore()}
-function drawWorld(t){drawBackground(t);let offset=camera,world=worlds[level];
- // ground with warm top edge and rolling grass
- ctx.fillStyle=world.land;ctx.beginPath();ctx.moveTo(0,ground);ctx.lineTo(world.length-offset,ground);ctx.lineTo(world.length-offset,600);ctx.lineTo(-offset,600);ctx.closePath();ctx.fill();ctx.fillStyle=level===2?'#9c8ac0':'#bde6a8';ctx.fillRect(0,ground,Math.max(0,world.length-offset),7);
- for(let x=Math.floor(offset/85)*85-offset;x<W+85;x+=85){if(x<0)continue;drawFlower(x+13,ground+23,1+(Math.floor((x+offset)/85)%3)*.14,['#ffe0ec','#fff1a8','#d9c8ff'][Math.floor((x+offset)/85)%3]);ctx.fillStyle='#fff7';ctx.beginPath();ctx.ellipse(x+45,ground+29,2,1.3,0,0,7);ctx.fill()}
- layouts[level].plats.forEach(([wx,py,pw],i)=>{let x=wx-offset;if(x+pw<0||x>W)return;ctx.fillStyle='#493d7270';ctx.beginPath();ctx.ellipse(x+pw/2,py+18,pw*.54,9,0,0,7);ctx.fill();rr(x,py,pw,19,10,level===2?'#8278bb':'#fff0ed','#ffffffaa');rr(x+3,py+9,pw-6,13,7,world.land);for(let q=0;q<3;q++)drawFlower(x+20+q*(pw-40)/2,py+3, .46,['#ffb4ce','#ffe28e','#cbb9ff'][(i+q)%3])});
- // distant candy trees / blossom puffs
- for(let i=0;i<11;i++){let wx=i*215+120,x=wx-offset*.72;if(x<-70||x>W+70)continue;let y=ground-43-(i%3)*13;ctx.fillStyle=level===1?'#716aa5':'#598f83';rr(x-5,y,11,45,5,ctx.fillStyle);ctx.fillStyle=level===1?'#d7b4e7':level===2?'#8878bb':'#f2a9c5';for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(x+Math.cos(j*1.25)*20,y-12+Math.sin(j*1.25)*11,14,0,7);ctx.fill()}}
- // dream star portal at end
- let gx=world.length-95-offset;if(gx>-150&&gx<W+100){ctx.save();ctx.translate(gx,ground-53);ctx.shadowColor=world.accent;ctx.shadowBlur=24;ctx.strokeStyle=world.accent;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(0,0,30,50,0,0,7);ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#fff8e9';ctx.font='28px serif';ctx.textAlign='center';ctx.fillText('✦',0,8);ctx.restore()}
- stars.forEach(s=>{if(s.got)return;let x=s.x-offset,y=s.y+Math.sin(t*.004+s.phase)*6;if(x<-30||x>W+30)return;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*.002+s.phase)*.15);ctx.shadowColor='#fff4aa';ctx.shadowBlur=19;ctx.fillStyle='#fff2a1';ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?7:15;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.font='10px sans-serif';ctx.fillStyle='white';ctx.fillText('✦',-4,-20);ctx.restore()});
- foes.forEach(f=>{if(!f.alive)return;let x=f.x-offset;if(x<-35||x>W+35)return;drawFoe(x,f.y+Math.sin(t*.005+f.phase)*3,t,f.phase)});
- shots.forEach(s=>{let x=s.x-offset;ctx.save();ctx.shadowColor='#fff3a3';ctx.shadowBlur=16;ctx.fillStyle='#fff3a3';ctx.beginPath();ctx.arc(x,s.y,9,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-2,s.y-2,3,0,7);ctx.fill();ctx.restore()});
- drawPlayer(player.x-offset,player.y,t);
- particles.forEach(p=>{ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x-offset,p.y,p.size,0,7);ctx.fill()});ctx.globalAlpha=1;
- // progress ribbon
- ctx.fillStyle='#fff7';ctx.fillRect(0,H-8,W,8);ctx.fillStyle=world.accent;ctx.fillRect(0,H-8,W*clamp(player.x/world.length,0,1),8);
-}
-function update(dt,t){if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)document.getElementById('toast').classList.remove('show')}
- if(mode==='play'){
-  let p=player,prevFeet=p.y+p.h;p.vx=0;if(keys.left){p.vx=-225;p.face=-1}if(keys.right){p.vx=225;p.face=1}p.x=clamp(p.x+p.vx*dt,0,worlds[level].length-28);p.walk+=Math.abs(p.vx)*dt*.035;
-  p.vy+=1450*dt;p.y+=p.vy*dt;p.on=false;
-  if(p.y+p.h>=ground){p.y=ground-p.h;p.vy=0;p.on=true}
-  layouts[level].plats.forEach(([x,y,w])=>{if(p.vy>=0&&prevFeet<=y+4&&p.y+p.h>=y&&p.x+28>x&&p.x+6<x+w){p.y=y-p.h;p.vy=0;p.on=true}});
-  if(p.y>H+40){respawn()}
-  stars.forEach(s=>{if(!s.got&&Math.abs((p.x+17)-s.x)<23&&Math.abs((p.y+23)-s.y)<27){s.got=true;burst(s.x,s.y,'#fff0a0',17);beep(920,.14);updateHUD();showToast(['A wish come true ✦','You shine so bright!','One more dream found ♡'][Math.floor(Math.random()*3)])}});
-  foes.forEach(f=>{if(!f.alive)return;f.x+=f.dir*58*dt;if(Math.abs(f.x-f.home)>70)f.dir*=-1;if(invuln<=0&&Math.abs(p.x+17-f.x)<28&&Math.abs(p.y+p.h-f.y)<37){respawn()}});
-  shots.forEach(s=>{s.x+=s.vx*dt;s.life-=dt;foes.forEach(f=>{if(f.alive&&Math.abs(s.x-f.x)<23&&Math.abs(s.y-(f.y+12))<28){f.alive=false;s.life=0;burst(f.x,f.y,'#e7b5ee',13);beep(510,.1,'triangle');showToast('Dream critter befriended ♡')}})});shots=shots.filter(s=>s.life>0&&s.x>-50&&s.x<worlds[level].length+50);
-  particles.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt});particles=particles.filter(p=>p.life>0);invuln=Math.max(0,invuln-dt);
-  let target=clamp(p.x-W*.38,0,worlds[level].length-W);camera+=(target-camera)*Math.min(1,dt*5);
-  let goal=worlds[level].length-100;if(p.x>goal-30){if(stars.every(s=>s.got)){finishLevel()}else if(!window.gateWarn){showToast('The dream gate needs every star ✦');window.gateWarn=true}}else if(p.x<goal-150)window.gateWarn=false;
- }else{player.walk+=dt*1.3;particles.forEach(p=>{p.life-=dt});particles=particles.filter(p=>p.life>0)}
-}
-function frame(t){let dt=Math.min(.033,(t-last)/1000||0);last=t;update(dt,t);drawWorld(t);requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+animate();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
 </body>
 </html>
-
