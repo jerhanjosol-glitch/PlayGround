@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#fff3f7">
+  <title>LOVEBOUND — Candy Blossom Garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Lovebound home"><span class="brand-heart">♥</span><span>LOVEBOUND<small> A little fairytale</small></span></a>
+      <div class="top-actions"><button class="icon-btn" id="sound-btn" title="Toggle sound">♫</button><button class="icon-btn" id="pause-btn" title="Pause">Ⅱ</button></div>
+    </header>
+    <section id="hud" class="hud hidden">
+      <div class="quest-card"><div class="quest-icon">✿</div><div><span class="tiny-label">CANDY BLOSSOM GARDEN</span><strong id="objective">Gather 5 flower petals</strong><div class="quest-progress"><i id="quest-fill"></i></div></div><span id="petal-count" class="quest-count">0/5</span></div>
+      <div class="vitals"><div class="vital-row"><span>♡</span><div class="meter health"><i id="health-fill"></i></div><b id="health-text">5 / 5</b></div><div class="vital-row magic-row"><span>✦</span><div class="meter magic"><i id="magic-fill"></i></div></div></div>
+      <div class="collect-pill"><span>✧</span><b id="star-count">0</b><small>stardust</small></div>
+      <div class="ability-bar"><div class="ability active"><kbd>Q</kbd><span>♡</span></div><div class="ability"><kbd>SPACE</kbd><span>⇧</span></div><div class="ability"><kbd>CTRL</kbd><span>✧</span></div><div class="ability"><kbd>F</kbd><span>◎</span></div></div>
+      <div class="compass"><span>✦</span> GARDEN <i></i></div>
+    </section>
+    <div id="toast" class="toast"></div>
+    <div id="bossbar" class="bossbar hidden"><div class="boss-title"><span>♡</span><b>GIGGLES, THE GIANT JELLY</b><span>♡</span></div><div class="boss-meter"><i id="boss-fill"></i></div></div>
+    <div id="interact-hint" class="interact-hint hidden"><kbd>E</kbd><span>Talk to Poppy</span></div>
+    <div id="controls" class="controls hidden"><span>WASD <i>move</i></span><span>SPACE <i>jump</i></span><span>CLICK <i>wand</i></span><span>SHIFT <i>dash</i></span></div>
+    <main id="title-screen" class="screen">
+      <div class="title-copy"><div class="eyebrow"><span>✧</span> A COZY ACTION ADVENTURE <span>✧</span></div><h1>Love is a<br><em>little adventure.</em></h1><p>A tiny hero. A cloud bunny. One very big, very bouncy problem.</p><div class="title-buttons"><button id="start-btn" class="primary-btn">Start adventure <span>→</span></button><button id="wardrobe-btn" class="soft-btn">♡ &nbsp; Wardrobe</button></div><div class="save-note"><span>✦</span> Your fairytale saves as you play</div></div>
+      <div class="title-side"><div class="float-note note-one">take the scenic route ♡</div><div class="float-note note-two">Momo says hi!</div><div class="start-hint">PRESS <kbd>ENTER</kbd> TO BEGIN</div></div>
+    </main>
+    <section id="wardrobe-panel" class="modal hidden"><div class="modal-card wardrobe-card"><button class="close-btn" data-close>×</button><div class="eyebrow">A LITTLE STYLE MAGIC</div><h2>Pick your look</h2><p>Every adventurer deserves a favorite hoodie.</p><div class="outfit-grid"><button class="outfit selected" data-outfit="Rose hoodie"><span class="outfit-figure rose">♡</span><b>Rose hoodie</b><small>your trusty favorite</small></button><button class="outfit" data-outfit="Mochi mint"><span class="outfit-figure mint">✿</span><b>Mochi mint</b><small>fresh as a daisy</small></button><button class="outfit locked" data-outfit="Star pajamas"><span class="outfit-figure lilac">✦</span><b>Star pajamas</b><small>✧ find 12 stardust</small></button></div><button id="wardrobe-done" class="primary-btn">Lovely! <span>→</span></button></div></section>
+    <section id="pause-panel" class="modal hidden"><div class="modal-card pause-card"><button class="close-btn" data-close>×</button><div class="eyebrow">CATCH YOUR BREATH</div><h2>Little pause</h2><p>The garden will be right here when you’re ready.</p><div class="pause-actions"><button id="resume-btn" class="primary-btn">Keep exploring <span>→</span></button><button id="restart-btn" class="soft-btn">Start over</button><button id="wardrobe-pause" class="soft-btn">♡ &nbsp; Change outfit</button></div><small class="pause-tip">Progress saves automatically ✿</small></div></section>
+    <section id="ending-panel" class="modal hidden"><div class="modal-card ending-card"><div class="ending-sparkle">✦</div><div class="eyebrow">THE GARDEN IS GIGGLING AGAIN</div><h2>You did it,<br><em>little star.</em></h2><p>Giggles is now your friend. The best adventures are the ones you share. ♡</p><div class="ending-reward">🎁 <span><b>Garden Guardian</b><small>New outfit unlocked</small></span></div><button id="ending-btn" class="primary-btn">Keep playing <span>→</span></button></div></section>
+    <div id="intro-card" class="intro-card hidden"><span class="intro-flower">✿</span><div><b id="intro-title">Welcome, little star!</b><p id="intro-text">The garden has lost its sparkle. Gather five petals and we’ll find out why.</p></div><button id="intro-close">Got it ♡</button></div>
+    <div class="mobile-controls hidden" id="mobile-controls"><div class="dpad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div><div class="mobile-actions"><button data-action="jump">↑</button><button data-action="attack">✦</button><button data-action="dash">✧</button></div></div>
+    <div id="loading" class="loading"><div class="loading-heart">♥</div><span>Sprinkling a little magic...</span></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
