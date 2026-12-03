@@ -46,14 +46,14 @@ scene.add(new THREE.HemisphereLight('#fff2d9','#75699c',2));const sun=new THREE.
 
 let level=0,mode='title',lives=3,player,stars=[],foes=[],shots=[],worldObjects=[],keys={},onGround=false,vy=0,invuln=0,sound=true,audio;
 const clock=new THREE.Clock(),cameraYaw=new THREE.Group();
-let dragStart=null,lastYaw=0,cameraPitch=.12,cameraDistance=14;
+let dragStart=null,lastYaw=0,cameraPitch=.12,cameraDistance=14,manualCamera=false;
 const pointers=new Map();let pinchDistance=0;
 renderer.domElement.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});dragStart={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)});
 window.addEventListener('pointermove',e=>{
  if(!pointers.has(e.pointerId))return;
  const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===2){const pts=[...pointers.values()];const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(pinchDistance)cameraDistance=THREE.MathUtils.clamp(cameraDistance+(pinchDistance-dist)*.035,9,24);pinchDistance=dist}
- else if(dragStart){const dx=e.clientX-old.x,dy=e.clientY-old.y;lastYaw-=dx*.004;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.003,-.05,.48)}
+ else if(dragStart){const dx=e.clientX-old.x,dy=e.clientY-old.y;lastYaw-=dx*.004;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.003,-.05,.48);manualCamera=true}
 });
 window.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchDistance=0;if(!pointers.size)dragStart=null});
 renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.012,9,24)},{passive:false});
@@ -106,7 +106,7 @@ setupLevel();
 
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.033),t=clock.elapsedTime;if(mode==='play'){const d=layouts[level];
  let screenX=(keys.right?1:0)-(keys.left?1:0)+(keys.joyX||0);
- let screenY=-(keys.forward?1:0)+(keys.back?1:0)+(keys.joyY||0);
+ let screenY=(keys.back?1:0)-(keys.forward?1:0)+(keys.joyY||0);
  const cos=Math.cos(lastYaw),sin=Math.sin(lastYaw);
  let worldX=screenX*cos+screenY*sin;
  let worldZ=-screenX*sin+screenY*cos;
@@ -123,10 +123,14 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  }
  worldObjects.forEach(o=>{if(o.userData.particle){const p=o.userData.particle;o.position.x+=p.vx*dt;o.position.y+=p.vy*dt;o.position.z+=p.vz*dt;p.vy-=5*dt;p.life-=dt;if(p.life<=0){scene.remove(o);worldObjects=worldObjects.filter(q=>q!==o)}}});
  stars.forEach(s=>{if(s.visible){s.rotation.z=Math.sin(t*2+s.position.x)*.12}});
- const target=new THREE.Vector3(player.position.x,2.2,0);
- const desired=new THREE.Vector3(player.position.x-cameraDistance*.58,5.8+cameraPitch*12,cameraDistance*.82);
- desired.applyAxisAngle(new THREE.Vector3(0,1,0),lastYaw);desired.y=5.8+cameraPitch*12;
- camera.position.lerp(desired,.075);camera.lookAt(target);
+ const target=new THREE.Vector3(player.position.x,2.2,player.position.z);
+ const cosYaw=Math.cos(lastYaw),sinYaw=Math.sin(lastYaw);
+ const desired=new THREE.Vector3(
+   player.position.x-cameraDistance*sinYaw,
+   5.8+cameraPitch*12,
+   player.position.z-cameraDistance*cosYaw
+ );
+ camera.position.lerp(desired,.12);camera.lookAt(target);
  renderer.render(scene,camera);
 }
 animate();
