@@ -6,7 +6,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff9bb5'/%3E%3Cpath d='M38 10a22 22 0 1 0 16 34A24 24 0 1 1 38 10Z' fill='%23fff3b0'/%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap');
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#24193f;color:#fff;font-family:'DM Sans',sans-serif}.app{width:100%;height:100%;position:relative}.brandbar{position:absolute;z-index:5;top:18px;left:24px;display:flex;align-items:center;gap:10px;font:700 22px Fredoka,sans-serif;text-shadow:0 2px 12px #32234a}.brand{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ffd580,#ff8fab);color:#50385c}.hud{position:absolute;z-index:5;top:18px;right:22px;display:flex;gap:8px}.pill{height:40px;border:1px solid #ffffff42;border-radius:14px;background:#33284dbb;backdrop-filter:blur(10px);display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:800;box-shadow:0 5px 18px #21163944}.hud button{width:40px;color:white;cursor:pointer}.screen{position:absolute;z-index:10;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#2b234a66,#19142e55);backdrop-filter:blur(3px);transition:.25s}.screen.hidden{opacity:0;pointer-events:none}.card{width:min(440px,calc(100% - 32px));text-align:center;border-radius:28px;background:#fffaf8;color:#382b50;padding:34px 28px 26px;box-shadow:0 30px 90px #110d2d66}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#a36e91;font-weight:800}.card h1{font:700 58px/0.88 Fredoka,sans-serif;margin:18px 0 20px}.card p{color:#756684;line-height:1.55}.card b{color:#9d637f}.btn{border:0;border-radius:15px;background:linear-gradient(135deg,#ff9cb7,#f39cc7);color:white;font:800 15px 'DM Sans';padding:15px 26px;cursor:pointer;box-shadow:0 12px 28px #d8759c55}.tiny{font-size:11px!important}.toast{position:absolute;z-index:7;left:50%;top:82px;transform:translate(-50%,-12px);background:#fff8ef;color:#59435e;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:800;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.touch{display:none;position:absolute;z-index:6;inset:auto 18px 18px;justify-content:space-between}.touch-group{display:flex;gap:10px}.touch button{width:58px;height:58px;border-radius:50%;border:1px solid #ffffff55;background:#33284daa;color:white;font-size:21px;touch-action:none}.touch button:last-child{background:#a777aadd}.progress{position:absolute;z-index:5;left:0;right:0;bottom:0;height:7px;background:#ffffff33}.progress i{display:block;height:100%;width:0;background:#ffd580;box-shadow:0 0 14px #ffe69b}@media(max-width:760px){.brandbar{top:10px;left:12px;font-size:16px}.brand{width:34px;height:34px}.hud{top:10px;right:10px}.pill.level{display:none}.hud .pill:not(.level){height:34px}.hud button{width:34px;height:34px}.touch{display:flex}.card h1{font-size:43px}.card{padding:26px 20px}.toast{top:58px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#24193f;color:#fff;font-family:'DM Sans',sans-serif;touch-action:none}.app{width:100%;height:100%;position:relative}.brandbar{position:absolute;z-index:5;top:18px;left:24px;display:flex;align-items:center;gap:10px;font:700 22px Fredoka,sans-serif;text-shadow:0 2px 12px #32234a}.brand{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ffd580,#ff8fab);color:#50385c}.hud{position:absolute;z-index:5;top:18px;right:22px;display:flex;gap:8px}.pill{height:40px;border:1px solid #ffffff42;border-radius:14px;background:#33284dbb;backdrop-filter:blur(10px);display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:800;box-shadow:0 5px 18px #21163944}.hud button{width:40px;color:white;cursor:pointer}.screen{position:absolute;z-index:10;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#2b234a66,#19142e55);backdrop-filter:blur(3px);transition:.25s}.screen.hidden{opacity:0;pointer-events:none}.card{width:min(440px,calc(100% - 32px));text-align:center;border-radius:28px;background:#fffaf8;color:#382b50;padding:34px 28px 26px;box-shadow:0 30px 90px #110d2d66}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#a36e91;font-weight:800}.card h1{font:700 58px/.88 Fredoka,sans-serif;margin:18px 0 20px}.card p{color:#756684;line-height:1.55}.card b{color:#9d637f}.btn{border:0;border-radius:15px;background:linear-gradient(135deg,#ff9cb7,#f39cc7);color:white;font:800 15px 'DM Sans';padding:15px 26px;cursor:pointer;box-shadow:0 12px 28px #d8759c55}.tiny{font-size:11px!important}.toast{position:absolute;z-index:7;left:50%;top:82px;transform:translate(-50%,-12px);background:#fff8ef;color:#59435e;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:800;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.touch{display:none;position:absolute;z-index:6;left:18px;right:18px;bottom:22px;align-items:flex-end;justify-content:space-between;pointer-events:none}.joystick{position:relative;width:112px;height:112px;border-radius:50%;border:2px solid #ffffff55;background:#33284d88;backdrop-filter:blur(8px);pointer-events:auto;touch-action:none}.joystick-ring{position:absolute;inset:22px;border:1px solid #ffffff38;border-radius:50%}.joystick-stick{position:absolute;width:48px;height:48px;left:32px;top:32px;border-radius:50%;background:linear-gradient(145deg,#fff3dc,#ffabc1);box-shadow:0 8px 18px #24143e66,inset 0 1px #fff;pointer-events:none;transition:transform .05s linear}.touch-actions{display:flex;align-items:flex-end;gap:12px;pointer-events:auto}.touch-actions button{width:62px;height:62px;border-radius:50%;border:2px solid #ffffff55;background:#33284dc7;color:white;font-size:23px;touch-action:none;backdrop-filter:blur(8px)}.touch-actions #jumpBtn{width:72px;height:72px;background:#ad78aacc;font-size:28px}.progress{position:absolute;z-index:5;left:0;right:0;bottom:0;height:7px;background:#ffffff33}.progress i{display:block;height:100%;width:0;background:#ffd580;box-shadow:0 0 14px #ffe69b}
+@media(max-width:760px){.brandbar{top:10px;left:12px;font-size:16px}.brand{width:34px;height:34px}.hud{top:10px;right:10px}.pill.level{display:none}.hud .pill:not(.level){height:34px}.hud button{width:34px;height:34px}.touch{display:flex}.card h1{font-size:43px}.card{padding:26px 20px}.toast{top:58px}}
 </style>
 </head>
 <body>
@@ -15,7 +17,10 @@
   <div class="hud"><div class="pill level" id="levelPill">✧ Starfall Meadow</div><div class="pill" id="hearts">♥ ♥ ♥</div><div class="pill" id="score">✦ 0 / 5</div><button class="pill" id="soundBtn">♫</button></div>
   <div class="toast" id="toast">A wish comes true!</div>
   <div class="screen" id="screen"><div class="card" id="card"><div class="eyebrow">A dreamy 3D adventure</div><h1>Moonberry<br>Quest</h1><p>Guide <b>Peach</b> through three moonlit worlds and gather every dream star.</p><button class="btn" id="startBtn">Begin the adventure ✧</button><p class="tiny">WASD / arrows to move · SPACE to jump · X to sparkle · drag to look</p></div></div>
-  <div class="touch"><div class="touch-group"><button data-key="left">←</button><button data-key="right">→</button></div><div class="touch-group"><button data-key="attack">✦</button><button data-key="jump">↑</button></div></div>
+  <div class="touch">
+    <div class="joystick" id="joystick" aria-label="Movement joystick"><div class="joystick-ring"></div><div class="joystick-stick" id="joystickStick"></div></div>
+    <div class="touch-actions"><button id="jumpBtn" aria-label="Jump">↑</button><button id="attackBtn" aria-label="Sparkle attack">✦</button></div>
+  </div>
   <div class="progress"><i id="progress"></i></div>
 </div>
 <script type="module">
@@ -40,8 +45,18 @@ const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,500);camer
 scene.add(new THREE.HemisphereLight('#fff2d9','#75699c',2));const sun=new THREE.DirectionalLight('#fff0d2',3);sun.position.set(-12,24,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-20;scene.add(sun);
 
 let level=0,mode='title',lives=3,player,stars=[],foes=[],shots=[],worldObjects=[],keys={},onGround=false,vy=0,invuln=0,sound=true,audio;
-const clock=new THREE.Clock(),cameraYaw=new THREE.Group();let dragStart=null,lastYaw=0;
-renderer.domElement.addEventListener('pointerdown',e=>{dragStart=e.clientX});window.addEventListener('pointermove',e=>{if(dragStart!==null){lastYaw+=(e.clientX-dragStart)*.004;dragStart=e.clientX}});window.addEventListener('pointerup',()=>dragStart=null);
+const clock=new THREE.Clock(),cameraYaw=new THREE.Group();
+let dragStart=null,lastYaw=0,cameraPitch=.12,cameraDistance=14;
+const pointers=new Map();let pinchDistance=0;
+renderer.domElement.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});dragStart={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)});
+window.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2){const pts=[...pointers.values()];const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(pinchDistance)cameraDistance=THREE.MathUtils.clamp(cameraDistance+(pinchDistance-dist)*.035,9,24);pinchDistance=dist}
+ else if(dragStart){const dx=e.clientX-old.x,dy=e.clientY-old.y;lastYaw-=dx*.004;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.003,-.05,.48)}
+});
+window.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchDistance=0;if(!pointers.size)dragStart=null});
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();cameraDistance=THREE.MathUtils.clamp(cameraDistance+e.deltaY*.012,9,24)},{passive:false});
 
 function mat(c,rough=.7){return new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:.05})}
 function mesh(geo,ma,x=0,y=0,z=0){const m=new THREE.Mesh(geo,ma);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;worldObjects.push(m);scene.add(m);return m}
@@ -63,7 +78,7 @@ function setupLevel(){clearWorld();const w=worlds[level],d=layouts[level];scene.
  const portal=new THREE.Group();for(let i=0;i<2;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.25+i*.12,.08,10,32),mat(w.accent,.2));ring.position.z=i*.12;ring.rotation.x=.12;portal.add(ring)}portal.position.set(d.length-3,2.3,0);scene.add(portal);worldObjects.push(portal);
  for(let i=0;i<18;i++){const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,1.8,8),mat('#796d70'));trunk.position.y=.9;tree.add(trunk);for(let j=0;j<4;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(.55,12,8),mat(j%2?'#f0afd1':'#cbb5eb'));puff.position.set(Math.cos(j*1.57)*.45,1.7+Math.sin(j*1.57)*.2,Math.sin(j*1.57)*.45);tree.add(puff)}tree.position.set(i*5-3,-.1,-5-(i%3)*2);tree.scale.setScalar(.8+(i%3)*.15);scene.add(tree);worldObjects.push(tree)}
  player=makePeach();player.position.set(1,.1,0);scene.add(player);worldObjects.push(player);
- updateHUD();camera.position.set(-8,7,12);lastYaw=0;
+ updateHUD();camera.position.set(-8,7,12);lastYaw=0;cameraPitch=.12;cameraDistance=14;
 }
 
 function updateHUD(){document.querySelector('#levelPill').textContent='✧ '+worlds[level].name;document.querySelector('#hearts').innerHTML='<span style="color:#ff9cb7">♥</span> '.repeat(lives)+'<span style="color:#ffffff55">♥</span> '.repeat(3-lives);document.querySelector('#score').textContent='✦ '+stars.filter(s=>!s.visible).length+' / 5';document.querySelector('#progress').style.width=(player?player.position.x/layouts[level].length*100:0)+'%'}
@@ -78,7 +93,14 @@ function finishLevel(){if(level<2){level++;setupLevel();mode='transition';showCa
 
 document.querySelector('#startBtn').onclick=startGame;document.querySelector('#soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'♫':'♩'};
 window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','a'].includes(k))keys.left=true;if(['arrowright','d'].includes(k))keys.right=true;if([' ','arrowup','w'].includes(k)&&!keys.jump){jump();keys.jump=true}if(['x','z'].includes(k)&&!keys.attack){attack();keys.attack=true}});window.addEventListener('keyup',e=>{const k=e.key.toLower();if(['arrowleft','a'].includes(k))keys.left=false;if(['arrowright','d'].includes(k))keys.right=false;if([' ','arrowup','w'].includes(k))keys.jump=false;if(['x','z'].includes(k))keys.attack=false});
-document.querySelectorAll('.touch button').forEach(b=>{const k=b.dataset.key;const down=e=>{e.prevent();if(k==='jump')jump();else if(k==='attack')attack();else keys[k]=true};b.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{if(k==='left'||k==='right')keys[k]=false}))});
+
+const joystick=document.querySelector('#joystick'),stick=document.querySelector('#joystickStick');
+let joystickPointer=null;
+function moveJoystick(e){if(joystickPointer===null)return;const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=r.width*.31,dist=Math.hypot(dx,dy);if(dist>max){dx=dx/dist*max;dy=dy/dist*max}stick.style.transform=`translate(${dx}px,${dy}px)`;keys.left=dx<-10;keys.right=dx>10}
+joystick.addEventListener('pointerdown',e=>{e.preventDefault();joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoystick(e)});joystick.addEventListener('pointermove',moveJoystick);
+function releaseJoystick(e){if(e.pointerId!==joystickPointer)return;joystickPointer=null;keys.left=false;keys.right=false;stick.style.transform='translate(0,0)'}
+joystick.addEventListener('pointerup',releaseJoystick);joystick.addEventListener('pointercancel',releaseJoystick);joystick.addEventListener('lostpointercapture',()=>{joystickPointer=null;keys.left=false;keys.right=false;stick.style.transform='translate(0,0)'});
+document.querySelector('#jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jump()});document.querySelector('#attackBtn').addEventListener('pointerdown',e=>{e.preventDefault();attack()});
 function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
 setupLevel();
 
@@ -93,7 +115,10 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  }
  worldObjects.forEach(o=>{if(o.userData.particle){const p=o.userData.particle;o.position.x+=p.vx*dt;o.position.y+=p.vy*dt;o.position.z+=p.vz*dt;p.vy-=5*dt;p.life-=dt;if(p.life<=0){scene.remove(o);worldObjects=worldObjects.filter(q=>q!==o)}}});
  stars.forEach(s=>{if(s.visible){s.rotation.z=Math.sin(t*2+s.position.x)*.12}});
- const target=new THREE.Vector3(player.position.x,2.2,0);const desired=new THREE.Vector3(player.position.x-8,7,11);desired.applyAxisAngle(new THREE.Vector3(0,1,0),lastYaw);desired.y=7;camera.position.lerp(desired,.06);camera.lookAt(target);
+ const target=new THREE.Vector3(player.position.x,2.2,0);
+ const desired=new THREE.Vector3(player.position.x-cameraDistance*.58,5.8+cameraPitch*12,cameraDistance*.82);
+ desired.applyAxisAngle(new THREE.Vector3(0,1,0),lastYaw);desired.y=5.8+cameraPitch*12;
+ camera.position.lerp(desired,.075);camera.lookAt(target);
  renderer.render(scene,camera);
 }
 animate();
