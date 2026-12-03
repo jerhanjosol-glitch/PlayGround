@@ -29,7 +29,7 @@ function startMatch() {
 function loop(ts) {
   const dt = Math.min(.05, Math.max(0, (ts - state.lastFrame) / 1000));
   state.lastFrame = ts;
-  if (state.running && !state.paused && !state.ended) {
+  if (state.running && !state.paused && !state.ended && !state.endScheduled) {
     update(dt);
     updateCamera(dt);
     hudAccum += dt;
@@ -282,7 +282,7 @@ $('#backToMenu').addEventListener('click', () => {
   Audio.play('click');
 });
 
-$$('.mode-card').forEach(card => card.addEventListener('click', () => {
+$$('.mode-card, .mobile-mode').forEach(card => card.addEventListener('click', () => {
   ensureAudio();
   setMode(card.dataset.mode);
   Audio.play('click');

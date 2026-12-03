@@ -222,6 +222,7 @@ canvas { display: block; }
 .showcase-actions { position: absolute; z-index: 5; left: 34px; bottom: 32px; display: flex; align-items: stretch; gap: 11px; }
 .showcase-actions .ghost-btn { height: 58px; }
 .showcase-actions .play-btn { min-width: 230px; }
+.mobile-modes { display: none; }
 .hero-dots { position: absolute; z-index: 5; right: 22px; bottom: 28px; display: flex; gap: 6px; }
 .hero-dots button {
   width: 18px; height: 4px; background: rgba(255,255,255,.18); transition: .25s;
@@ -691,6 +692,14 @@ canvas { display: block; }
   .showcase-stats .stat i { width: 42px; }
   .showcase-actions { left: 18px; right: 18px; bottom: 18px; }
   .showcase-actions .play-btn { flex: 1; min-width: 0; }
+  .showcase-actions #gunsmithBtn { display: inline-block; }
+  .mobile-modes { display: flex; position: absolute; top: 12px; right: 12px; z-index: 6; gap: 5px; }
+  .mobile-mode {
+    padding: 7px 11px; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(5,16,13,.82); color: #9db1a7;
+    font-size: 9px; font-weight: 800; letter-spacing: .12em;
+  }
+  .mobile-mode.active { border-color: var(--gold); color: var(--gold-hi); background: rgba(233,189,103,.16); }
   .hero-dots { display: none; }
   .lobby-footer { padding: 0 14px; }
   .footer-links { display: none; }
@@ -936,6 +945,10 @@ canvas { display: block; }
 
 /* ================= MATCH FEEDBACK ================= */
 body.in-match #gameCanvas { cursor: none; touch-action: none; }
+/* Mouse/keyboard desktops don't need the virtual stick. */
+@media (hover: hover) and (pointer: fine) {
+  .joystick-zone { display: none; }
+}
 .match-clock.urgent { color: #ff8d96; animation: clockPulse .9s ease-in-out infinite; }
 @keyframes clockPulse { 50% { opacity: .55; } }
 .result-kicker.lose { color: #ff7d89; }

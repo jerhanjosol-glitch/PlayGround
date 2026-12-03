@@ -143,6 +143,7 @@ function setMenuHero(id) {
 function setMode(mode) {
   selectedMode = MODE_CONFIG[mode] ? mode : 'classic';
   $$('.mode-card').forEach(c => c.classList.toggle('selected', c.dataset.mode === selectedMode));
+  $$('.mobile-mode').forEach(c => c.classList.toggle('active', c.dataset.mode === selectedMode));
   const cfg = MODE_CONFIG[selectedMode];
   const play = $('#quickPlayBtn');
   if (play) play.querySelector('small').textContent = cfg.name;
@@ -512,6 +513,8 @@ function endGame(victory) {
 }
 
 function showResult(victory, data) {
+  ui.game.classList.add('hidden');
+  document.body.classList.remove('in-match');
   ui.resultKicker.textContent = victory ? 'VICTORY' : 'DEFEAT';
   ui.resultKicker.className = `result-kicker ${victory ? 'win' : 'lose'}`;
   ui.resultTitle.textContent = victory ? 'SECTOR SECURED' : 'OPERATION FAILED';

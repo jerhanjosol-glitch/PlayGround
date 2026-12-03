@@ -25,10 +25,10 @@ Bots push three lanes and converge on the central sector, using their full kit a
 - Mouse-aim shooting with per-weapon damage, fire rate, spread, range, magazine, reload, handling, and recoil
 - **Gunsmith** with six weapon classes and 5 attachment slots (optic, barrel, magazine, grip, muzzle) that visibly retune stats and the live weapon preview
 - Frag, flash, smoke, and shock grenades with distinct tactical effects
-- Three-lane AI battles with lane pathing, target selection, strafing, abilities, grenades, retreating, and respawns
+- Three-lane AI battles with grid pathfinding around cover, target selection, strafing, abilities, grenades, retreating, and respawns
 - Procedural arena, operator artwork, weapon renders, particles, screen shake, and synthesized gunfire/impact audio
 - Live HUD, minimap, kill feed, objective strip, Tab scoreboard, pause menu, settings, and post-match results
-- Mobile layout with a virtual joystick, FIRE button, ability bar, grenade, reload, scoreboard, and pause
+- Mobile layout with a virtual joystick, FIRE button, ability bar, grenade, reload, scoreboard, pause, a 5V5/3V3 mode switch, and Gunsmith access
 - Loadout and settings persist locally between sessions
 
 ## Controls

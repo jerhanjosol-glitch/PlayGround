@@ -283,6 +283,153 @@ function safePoint(x, y, r = 16) {
   return { x: WORLD.w / 2, y: WORLD.h / 2 };
 }
 
+/* Grid navigation: A* around cover so bots do not wedge on props. */
+const NAV = (() => {
+  const cell = 40;
+  const cols = Math.ceil(WORLD.w / cell);
+  const rows = Math.ceil(WORLD.h / cell);
+  const walk = new Uint8Array(cols * rows);
+  for (let gy = 0; gy < rows; gy++) {
+    for (let gx = 0; gx < cols; gx++) {
+      walk[gy * cols + gx] = blockedAt((gx + .5) * cell, (gy + .5) * cell, 21) ? 0 : 1;
+    }
+  }
+  // Label connected regions so navigation ignores isolated pockets.
+  const comp = new Int32Array(cols * rows).fill(-1);
+  let compId = 0, mainComp = 0, mainSize = 0;
+  for (let i = 0; i < walk.length; i++) {
+    if (!walk[i] || comp[i] >= 0) continue;
+    compId++;
+    let size = 0;
+    const stack = [i];
+    comp[i] = compId;
+    while (stack.length) {
+      const c = stack.pop();
+      size++;
+      const cx = c % cols, cy = (c / cols) | 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+        const ni = ny * cols + nx;
+        if (walk[ni] && comp[ni] < 0) { comp[ni] = compId; stack.push(ni); }
+      }
+    }
+    if (size > mainSize) { mainSize = size; mainComp = compId; }
+  }
+  return { cell, cols, rows, walk, comp, mainComp, size: cols * rows };
+})();
+
+function navCell(x, y) {
+  return {
+    gx: clamp(Math.floor(x / NAV.cell), 0, NAV.cols - 1),
+    gy: clamp(Math.floor(y / NAV.cell), 0, NAV.rows - 1)
+  };
+}
+
+function nearestWalkable(gx, gy) {
+  const main = i => NAV.walk[i] && NAV.comp[i] === NAV.mainComp;
+  if (main(gy * NAV.cols + gx)) return gy * NAV.cols + gx;
+  for (let r = 1; r <= 9; r++) {
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const nx = gx + dx, ny = gy + dy;
+        if (nx < 0 || ny < 0 || nx >= NAV.cols || ny >= NAV.rows) continue;
+        const i = ny * NAV.cols + nx;
+        if (main(i)) return i;
+      }
+    }
+  }
+  return -1;
+}
+
+function findPath(sx, sy, tx, ty) {
+  const { cols, rows, cell, walk, size } = NAV;
+  const sc = navCell(sx, sy), tc = navCell(tx, ty);
+  const start = nearestWalkable(sc.gx, sc.gy);
+  const goal = nearestWalkable(tc.gx, tc.gy);
+  if (start < 0 || goal < 0) return null;
+  if (start === goal) return [{ x: tx, y: ty }];
+
+  const g = new Float32Array(size).fill(Infinity);
+  const came = new Int32Array(size).fill(-1);
+  const closed = new Uint8Array(size);
+  const heap = [];
+  const hx = goal % cols, hy = (goal / cols) | 0;
+  const heuristic = i => {
+    const x = i % cols, y = (i / cols) | 0;
+    const dx = Math.abs(x - hx), dy = Math.abs(y - hy);
+    return dx + dy + (Math.SQRT2 - 2) * Math.min(dx, dy);
+  };
+  const f = i => g[i] + heuristic(i);
+  const push = i => {
+    heap.push(i);
+    let c = heap.length - 1;
+    while (c > 0) {
+      const p = (c - 1) >> 1;
+      if (f(heap[p]) <= f(heap[c])) break;
+      [heap[p], heap[c]] = [heap[c], heap[p]];
+      c = p;
+    }
+  };
+  const pop = () => {
+    const top = heap[0];
+    const last = heap.pop();
+    if (heap.length) {
+      heap[0] = last;
+      let p = 0;
+      for (;;) {
+        const l = p * 2 + 1, r = l + 1;
+        let m = p;
+        if (l < heap.length && f(heap[l]) < f(heap[m])) m = l;
+        if (r < heap.length && f(heap[r]) < f(heap[m])) m = r;
+        if (m === p) break;
+        [heap[p], heap[m]] = [heap[m], heap[p]];
+        p = m;
+      }
+    }
+    return top;
+  };
+
+  g[start] = 0;
+  push(start);
+  let found = false;
+  const dirs = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
+  while (heap.length) {
+    const cur = pop();
+    if (cur === goal) { found = true; break; }
+    if (closed[cur]) continue;
+    closed[cur] = 1;
+    const cx = cur % cols, cy = (cur / cols) | 0;
+    for (const [dx, dy, cost] of dirs) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+      const ni = ny * cols + nx;
+      if (!walk[ni] || closed[ni]) continue;
+      if (dx && dy && (!walk[cy * cols + nx] || !walk[ny * cols + cx])) continue;
+      const ng = g[cur] + cost;
+      if (ng < g[ni]) { g[ni] = ng; came[ni] = cur; push(ni); }
+    }
+  }
+  if (!found) return null;
+
+  const cells = [];
+  for (let i = goal; i !== -1; i = came[i]) cells.push(i);
+  cells.reverse();
+  const pts = cells.map(i => ({ x: (i % cols + .5) * cell, y: (((i / cols) | 0) + .5) * cell }));
+
+  // String-pull the cell path into a few straight segments.
+  const out = [];
+  let anchor = { x: sx, y: sy };
+  for (let i = 0; i < pts.length; i++) {
+    if (i === pts.length - 1 || segmentBlocked(anchor.x, anchor.y, pts[i + 1].x, pts[i + 1].y)) {
+      out.push(pts[i]);
+      anchor = pts[i];
+    }
+  }
+  return out;
+}
+
 /* Lane waypoints let bots flow toward mid instead of beelining into cover. */
 const LANE_PATHS = [
   [[300, 2640], [700, 2280], [1050, 1980], [1350, 1690], [1500, 1500], [1690, 1310], [2000, 1010], [2320, 690], [2700, 360]],
@@ -404,6 +551,7 @@ function makeHero(slot, team, index) {
     contributors: new Map(), lastAttacker: null,
     isBot: !slot.isPlayer, aiTimer: 0, roamTarget: null, strafeDir: Math.random() < .5 ? -1 : 1,
     lane: (index + (team === 'red' ? 1 : 0)) % 3, wp: 0,
+    path: null, pathGoal: null, pathTimer: 0, retreating: false,
     strafeTimer: rand(.5, 1.6), stuckTimer: 0, lastX: 0, lastY: 0,
     dmgTakenMult: def.shooter.dmgTaken || 1, healMult: def.shooter.heal || 1,
     abilityCdMult: def.shooter.ability || 1, abilityMult: 1,
@@ -1100,6 +1248,38 @@ function randomOpenPoint(minX = 500, maxX = 2500, minY = 500, maxY = 2500) {
   return { x: 1500, y: 1500 };
 }
 
+/* Move a bot toward a goal using grid pathfinding, with a nudge when wedged. */
+function advanceToGoal(hero, goal, dt, speedMult) {
+  hero.pathTimer -= dt;
+  const goalMoved = !hero.pathGoal || Math.hypot(hero.pathGoal.x - goal.x, hero.pathGoal.y - goal.y) > 90;
+  if (!hero.path || !hero.path.length || goalMoved || hero.pathTimer <= 0) {
+    hero.path = findPath(hero.x, hero.y, goal.x, goal.y);
+    hero.pathGoal = { x: goal.x, y: goal.y };
+    hero.pathTimer = .55;
+  }
+  if (hero.path) {
+    while (hero.path.length > 1 && Math.hypot(hero.path[0].x - hero.x, hero.path[0].y - hero.y) < 26) hero.path.shift();
+    if (hero.path.length === 1 && Math.hypot(hero.path[0].x - hero.x, hero.path[0].y - hero.y) < 26) hero.path = null;
+  }
+  const node = hero.path && hero.path.length ? hero.path[0] : goal;
+  const ang = angleTo(hero, node);
+  const x0 = hero.x, y0 = hero.y;
+  moveHero(hero, Math.cos(ang), Math.sin(ang), dt, speedMult);
+  const moved = Math.hypot(hero.x - x0, hero.y - y0);
+  if (moved < .3) {
+    const alt = ang + (hero.strafeDir > 0 ? 1.2 : -1.2);
+    moveHero(hero, Math.cos(alt), Math.sin(alt), dt, 1);
+    hero.stuckTimer += dt;
+    if (hero.stuckTimer > .6) {
+      hero.stuckTimer = 0;
+      hero.strafeDir *= -1;
+      hero.path = null;
+      hero.pathTimer = 0;
+    }
+  } else hero.stuckTimer = 0;
+  return ang;
+}
+
 function chooseBotAbility(hero, target) {
   const opts = [];
   hero.def.abilities.forEach((a, i) => {
@@ -1132,41 +1312,34 @@ function botUpdate(hero, dt) {
   const target = nearestTargetWithLOS(hero, 1150);
   if (!target) {
     if (hero.ammo < hero.gun.mag && !hero.reloading) reloadWeapon(hero);
-    if (hpRatio < .55 && Math.hypot(hero.x - base.x, hero.y - base.y) > 500) {
-      const dir = angleTo(hero, base);
-      moveHero(hero, Math.cos(dir), Math.sin(dir), dt, 1.08);
+    const distBase = Math.hypot(hero.x - base.x, hero.y - base.y);
+    // Hysteresis: commit to a retreat until healed or back at base, so the bot
+    // cannot flip between "retreat" and "advance" on a single threshold.
+    if (hero.retreating) {
+      if (hpRatio > .8 || distBase < 260) hero.retreating = false;
+    } else if (hpRatio < .5) {
+      hero.retreating = true;
+    }
+    if (hero.retreating) {
+      hero.facing = advanceToGoal(hero, base, dt, 1.08);
       return;
     }
-    // Advance along the assigned lane; only break off to brawl when an enemy is close.
+    // Advance along the assigned lane, or hunt a nearby enemy through cover.
     const chase = findNearestEnemy(hero, 3200);
-    const path = LANE_PATHS[hero.lane][hero.team];
-    const atLaneEnd = hero.wp >= path.length - 1;
+    const lanePath = LANE_PATHS[hero.lane][hero.team];
+    const atLaneEnd = hero.wp >= lanePath.length - 1;
     let goal;
-    if (chase && (Math.hypot(chase.x - hero.x, chase.y - hero.y) < 430 || atLaneEnd)) {
+    if (chase && (Math.hypot(chase.x - hero.x, chase.y - hero.y) < 900 || atLaneEnd)) {
       goal = { x: chase.x, y: chase.y };
     } else {
-      hero.wp = Math.min(hero.wp, path.length - 1);
-      goal = { x: path[hero.wp][0], y: path[hero.wp][1] };
-      if (Math.hypot(goal.x - hero.x, goal.y - hero.y) < 90 && hero.wp < path.length - 1) {
+      hero.wp = Math.min(hero.wp, lanePath.length - 1);
+      goal = { x: lanePath[hero.wp][0], y: lanePath[hero.wp][1] };
+      if (Math.hypot(goal.x - hero.x, goal.y - hero.y) < 90 && hero.wp < lanePath.length - 1) {
         hero.wp++;
-        goal = { x: path[hero.wp][0], y: path[hero.wp][1] };
+        goal = { x: lanePath[hero.wp][0], y: lanePath[hero.wp][1] };
       }
     }
-    const ang = angleTo(hero, goal);
-    const laneX = hero.x, laneY = hero.y;
-    moveHero(hero, Math.cos(ang), Math.sin(ang), dt, 1.05);
-    const moved = Math.hypot(hero.x - laneX, hero.y - laneY);
-    if (moved < .3) {
-      const alt = ang + (hero.strafeDir > 0 ? 1.2 : -1.2);
-      moveHero(hero, Math.cos(alt), Math.sin(alt), dt, 1);
-      hero.stuckTimer += dt;
-      if (hero.stuckTimer > .7) {
-        hero.stuckTimer = 0;
-        hero.strafeDir *= -1;
-        if (hero.wp < path.length - 1) hero.wp++;
-        else hero.wp = 0;
-      }
-    } else hero.stuckTimer = 0;
+    const ang = advanceToGoal(hero, goal, dt, 1.05);
     hero.facing = chase ? angleTo(hero, chase) : ang;
     return;
   }
@@ -1242,6 +1415,7 @@ function respawnHero(h) {
   h.cooldowns = [0, 0, 0, 0];
   h.contributors.clear();
   h.roamTarget = null; h.aiTimer = 0;
+  h.path = null; h.pathGoal = null; h.pathTimer = 0; h.retreating = false;
   addEffect({ kind: 'spawn', x: h.x, y: h.y, r: 70, color: h.def.color, life: .8 });
   if (h.isPlayer) {
     announce('REDEPLOYED', 'blue', 1000);
