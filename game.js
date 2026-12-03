@@ -345,7 +345,7 @@ window.addEventListener('keydown', (event) => {
   if (key === ' ' && started && !paused && jumps < 2) { yVelocity = jumps === 0 ? 8.3 : 7.3; jumps++; grounded = false; playPing(520, .08); }
   if ((key === 'shift' || key === 'control') && started && !paused) { dashTime = .2; invuln = Math.max(invuln, .32); }
   if (key === 'q') heal(); if (key === 'f') loveBurst(); if (key === 'e') interact();
-  if (key === 'j') { fireWand(); const target = nearestEnemy(); if (target) { const d = target.group.position.clone().sub(player.position); d.y = 0; if (d.lengthSq() > .01) player.rotation.y = Math.atan2(d.x, d.z); } }
+  if (key === 'j') { fireWand(); const target = nearestEnemy(); if (target) { const d = target.group.position.clone().sub(player.position); d.y = 0; if (d.lengthSq() > .01) player.rotation.y = Math.atan2(-d.x, -d.z); } }
 });
 window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
 window.addEventListener('blur', () => keys.clear());
@@ -366,6 +366,7 @@ canvas.addEventListener('pointerup', (event) => {
   if (pointerStart && !pointerStart.moved && event.pointerType === 'mouse' && event.button === 0) fireWand();
   pointerStart = null;
 });
+canvas.addEventListener('pointercancel', () => { pointerStart = null; });
 canvas.addEventListener('contextmenu', (event) => event.preventDefault());
 $('#start-btn').addEventListener('click', beginAdventure);
 $('#pause-btn').addEventListener('click', () => togglePause());
@@ -406,7 +407,7 @@ document.querySelectorAll('[data-action]').forEach((button) => button.addEventLi
   event.preventDefault(); event.stopPropagation(); const action = button.dataset.action;
   if (action === 'jump' && jumps < 2) { yVelocity = jumps === 0 ? 8.3 : 7.3; jumps++; }
   if (action === 'attack') fireWand();
-  if (action === 'aim') { fireWand(); const target = nearestEnemy(); if (target) { const d = target.group.position.clone().sub(player.position); d.y = 0; if (d.lengthSq() > .01) player.rotation.y = Math.atan2(d.x, d.z); } }
+  if (action === 'aim') { fireWand(); const target = nearestEnemy(); if (target) { const d = target.group.position.clone().sub(player.position); d.y = 0; if (d.lengthSq() > .01) player.rotation.y = Math.atan2(-d.x, -d.z); } }
   if (action === 'dash') { dashTime = .2; invuln = .32; }
 }));
 
@@ -446,10 +447,10 @@ function animate() {
         forward /= length; right /= length;
         const sin = Math.sin(camYaw), cos = Math.cos(camYaw);
         const moveX = (right * cos - forward * sin) * (dashTime > 0 ? 11.5 : 6.2) * dt;
-        const moveZ = (right * sin + forward * cos) * (dashTime > 0 ? 11.5 : 6.2) * dt;
+        const moveZ = (right * sin - forward * cos) * (dashTime > 0 ? 11.5 : 6.2) * dt;
         player.position.x = THREE.MathUtils.clamp(player.position.x + moveX, -24, 24);
         player.position.z = THREE.MathUtils.clamp(player.position.z + moveZ, -54, 16);
-        player.rotation.y = Math.atan2(moveX, moveZ);
+        player.rotation.y = Math.atan2(-moveX, -moveZ);
         playerIdle += dt * 7;
         feet.forEach((foot, i) => foot.position.y = .18 + Math.abs(Math.sin(playerIdle + i * Math.PI)) * .07);
       }
