@@ -1,6 +1,6 @@
-# Legends Arena
+# Legends Strike
 
-A complete, playable browser MOBA inspired by Mobile Legends: Bang Bang — built as an original fan tribute with no official assets. Everything is procedural HTML, CSS, Canvas, and Web Audio.
+A complete, playable browser hero shooter with 5v5 and 3v3 squad battles. Built as an original game with no copyrighted assets — everything is procedural HTML, CSS, Canvas, and Web Audio.
 
 ## Play
 
@@ -14,34 +14,37 @@ Then open `http://localhost:3000` (or the configured preview URL).
 
 ## Modes
 
-- **Classic 5v5** — three lanes, jungle camps, buffs, the Ancient Turtle, the Abyss Lord, towers, and a shielded crystal.
-- **Brawl 3v3** — one lane, faster respawns, no recall, and a direct race to the crystal.
+- **Tactical 5v5** — full squads, 6s respawns, first squad to 20 eliminations (or highest score when the 5:00 clock expires).
+- **Skirmish 3v3** — smaller squads, 4s respawns, first to 15 eliminations (or highest score when the 3:30 clock expires).
+
+Bots push three lanes and converge on the central sector, using their full kit as the fight develops.
 
 ## Features
 
-- 10 original heroes with distinct roles, stats, skins, and four abilities each
-- Real-time 5v5/3v3 AI skirmishes with lane assignment, jungle pathing, retreating, ability usage, and automatic item builds
-- Lane minion waves, tower aggro, last-hit gold, XP, levels, respawn timers, and kill/assist tracking
-- Item shop with six equipment slots and role-based counter-building
-- Live minimap, KDA scoreboard, kill feed, objective timers, tower counters, and battle announcements
-- Mobile joystick and ability buttons, plus desktop WASD, Q/W/E/R, B, F, 1, Tab, and Esc controls
-- Procedural arena map, hero portraits, effects, screen shake, synthesized sound effects, and ambient audio
-- Victory/defeat flow with match stats, replay, surrender, pause, and settings
+- 10 original operators with unique roles, health, armor, movement speed, passives, and four abilities each
+- Mouse-aim shooting with per-weapon damage, fire rate, spread, range, magazine, reload, handling, and recoil
+- **Gunsmith** with six weapon classes and 5 attachment slots (optic, barrel, magazine, grip, muzzle) that visibly retune stats and the live weapon preview
+- Frag, flash, smoke, and shock grenades with distinct tactical effects
+- Three-lane AI battles with lane pathing, target selection, strafing, abilities, grenades, retreating, and respawns
+- Procedural arena, operator artwork, weapon renders, particles, screen shake, and synthesized gunfire/impact audio
+- Live HUD, minimap, kill feed, objective strip, Tab scoreboard, pause menu, settings, and post-match results
+- Mobile layout with a virtual joystick, FIRE button, ability bar, grenade, reload, scoreboard, and pause
+- Loadout and settings persist locally between sessions
 
 ## Controls
 
 | Action | Desktop | Mobile |
 | --- | --- | --- |
 | Move | WASD / arrow keys | Drag joystick |
-| Aim abilities | Mouse | Auto-targets nearest enemy |
-| Abilities | Q / W / E / R | Skill buttons |
-| Basic attack | A | Attack button |
-| Shop | B | Shop button |
-| Recall | F | Recall button |
-| Heal | 1 | Heal button |
+| Aim | Mouse | Auto-aims nearest enemy |
+| Fire | Hold left mouse | Hold FIRE |
+| Abilities | Q / E / F / X | Skill buttons |
+| Reload | R | Reload button |
+| Grenade | G | Grenade button |
+| Gunsmith | B | Loadout button |
 | Scoreboard | Tab | ☰ |
 | Pause | Esc | Ⅱ |
 
-Destroy the enemy crystal to win. The crystal is shielded until its base turret falls.
+Eliminate the enemy squad to score. The first squad to the mode's elimination target wins; if time runs out, the squad with the higher score takes the sector.
 
-> This is an original homage, not a reproduction of Mobile Legends: Bang Bang. All hero names, art, and code are original.
+> All operator names, weapons, maps, art, and code are original.

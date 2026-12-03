@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#07110f">
-  <title>Legends Arena — 5v5 MOBA</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 58 18v28L32 61 6 46V18Z' fill='%2307110f' stroke='%23e9bd67' stroke-width='3'/%3E%3Cpath d='M20 43V21l12-7 12 7v22l-12 7Z' fill='%23e9bd67'/%3E%3C/svg%3E">
+  <title>Legends Strike — 5v5 Tactical Shooter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 58 18v28L32 61 6 46V18Z' fill='%2307110f' stroke='%23e9bd67' stroke-width='3'/%3E%3Cpath d='M18 28h20v5H26v4h11v5H18Z' fill='%23e9bd67'/%3E%3Cpath d='M38 31h8v9h-8z' fill='%23e9bd67'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app">
-    <canvas id="gameCanvas" aria-label="Legends Arena battlefield"></canvas>
+    <canvas id="gameCanvas" aria-label="Legends Strike battlefield"></canvas>
 
     <!-- ============ MAIN LOBBY ============ -->
     <section id="menuScreen" class="screen active">
@@ -27,14 +27,15 @@
             <svg viewBox="0 0 60 60" aria-hidden="true">
               <path d="M30 3 54 17v26L30 57 6 43V17Z" fill="none" stroke="currentColor" stroke-width="2"/>
               <path d="M30 11 46 20v20L30 49 14 40V20Z" fill="rgba(240,190,90,.15)" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M21 37V23l9-5 9 5v14l-9 5Z" fill="currentColor" opacity=".85"/>
-              <path d="M30 18v19M21 23l18 14M39 23 21 37" stroke="#07110f" stroke-width="1.4" opacity=".65"/>
+              <path d="M16 26h21v5H25v4h9v5H16Z" fill="currentColor" opacity=".9"/>
+              <path d="M37 28h8v9h-8z" fill="currentColor" opacity=".9"/>
+              <path d="M22 40h11v4H22z" fill="currentColor" opacity=".7"/>
             </svg>
           </div>
           <div class="brand-copy">
             <span class="brand-kicker">LEGENDS</span>
-            <span class="brand-title">ARENA</span>
-            <span class="brand-sub">BANG BANG · 5V5</span>
+            <span class="brand-title">STRIKE</span>
+            <span class="brand-sub">TACTICAL 5V5</span>
           </div>
         </div>
 
@@ -49,7 +50,7 @@
           </button>
           <button class="profile-card" id="profileBtn">
             <div class="avatar">V</div>
-            <div><b>VANGUARD</b><span>LV. 42 · MYTHIC</span></div>
+            <div><b>VANGUARD</b><span>LV. 42 · DIAMOND</span></div>
             <span class="chev">›</span>
           </button>
         </div>
@@ -58,69 +59,70 @@
       <main class="lobby-main">
         <div class="left-rail">
           <button class="rail-btn active" data-rail="home"><span>⌂</span>HOME</button>
-          <button class="rail-btn" data-rail="heroes"><span>⚔</span>HEROES</button>
-          <button class="rail-btn" data-rail="events"><span>✦</span>EVENTS</button>
+          <button class="rail-btn" data-rail="heroes"><span>⚔</span>OPERATORS</button>
+          <button class="rail-btn" data-rail="gunsmith"><span>⌖</span>ARMORY</button>
           <button class="rail-btn" data-rail="rank"><span>♛</span>RANKED</button>
         </div>
 
         <div class="showcase">
-          <div class="showcase-tag"><span class="pulse-dot"></span> FEATURED HERO</div>
+          <div class="showcase-tag"><span class="pulse-dot"></span> FEATURED OPERATOR</div>
           <div class="showcase-art" id="menuHeroArt"></div>
           <div class="showcase-copy">
-            <div class="hero-role" id="featuredRole">ASSASSIN · BURST</div>
+            <div class="hero-role" id="featuredRole">ASSASSIN · FLANK</div>
             <h1 id="featuredName">SHADE</h1>
             <p id="featuredLore">A blade without a shadow. Shade cuts through the backline before the enemy can blink.</p>
             <div class="showcase-stats" id="featuredStats"></div>
           </div>
           <div class="showcase-actions">
-            <button class="ghost-btn" id="heroRosterBtn">VIEW HEROES</button>
-            <button class="primary-btn play-btn" id="quickPlayBtn"><span>ENTER ARENA</span><small>CLASSIC 5V5</small></button>
+            <button class="ghost-btn" id="heroRosterBtn">VIEW OPERATORS</button>
+            <button class="ghost-btn" id="gunsmithBtn">GUNSMITH</button>
+            <button class="primary-btn play-btn" id="quickPlayBtn"><span>DEPLOY</span><small>TACTICAL 5V5</small></button>
           </div>
           <div class="hero-dots" id="heroDots"></div>
         </div>
 
         <aside class="right-panel">
           <div class="season-card">
-            <div class="season-top"><span>SEASON 12</span><b>12d 08h</b></div>
-            <div class="season-title">RISE OF<br><em>THE ABYSS</em></div>
+            <div class="season-top"><span>OPERATION 12</span><b>12d 08h</b></div>
+            <div class="season-title">BLACKOUT<br><em>PROTOCOL</em></div>
             <div class="season-progress"><span style="width:68%"></span></div>
-            <div class="season-meta"><span>MYTHIC III</span><span>6,820 / 10,000</span></div>
+            <div class="season-meta"><span>DIAMOND III</span><span>6,820 / 10,000</span></div>
           </div>
 
           <div class="mode-title"><span>BATTLE MODES</span><i></i></div>
           <button class="mode-card selected" data-mode="classic">
-            <div class="mode-icon">⚔</div>
-            <div class="mode-copy"><b>CLASSIC</b><span>5V5 · THREE LANES</span><small>Ranked rules · Full map</small></div>
+            <div class="mode-icon">⌖</div>
+            <div class="mode-copy"><b>TACTICAL</b><span>5V5 · FIRST TO 20</span><small>Full squad · Ranked rules</small></div>
             <span class="mode-check">✓</span>
           </button>
           <button class="mode-card" data-mode="brawl">
             <div class="mode-icon">⚡</div>
-            <div class="mode-copy"><b>BRAWL</b><span>3V3 · ONE LANE</span><small>Fast fights · No recall</small></div>
+            <div class="mode-copy"><b>SKIRMISH</b><span>3V3 · FIRST TO 15</span><small>Fast fights · Small squad</small></div>
             <span class="mode-check">✓</span>
           </button>
 
           <div class="daily-card">
             <div class="daily-icon">✦</div>
-            <div><b>DAILY QUEST</b><span>Win 1 match in any mode</span></div>
+            <div><b>DAILY CONTRACT</b><span>Win 1 match in any mode</span></div>
             <div class="daily-reward">+120 <small>◆</small></div>
           </div>
         </aside>
       </main>
 
       <footer class="lobby-footer">
-        <div class="online"><span></span> 2,481,903 PLAYERS ONLINE</div>
+        <div class="online"><span></span> 2,481,903 OPERATORS ONLINE</div>
         <div class="footer-links"><span>SEASON PASS</span><span>LEADERBOARD</span><span>MAIL <b class="badge">3</b></span><span>SUPPORT</span></div>
-        <div class="build-tag">FAN-MADE TRIBUTE · BUILD 1.0</div>
+        <div class="build-tag">ORIGINAL FAN TRIBUTE · BUILD 2.0</div>
       </footer>
     </section>
 
-    <!-- ============ HERO SELECT ============ -->
+    <!-- ============ OPERATOR SELECT ============ -->
     <section id="heroSelectScreen" class="screen">
       <div class="select-bg"></div>
       <header class="sub-header">
         <button class="back-btn" id="backToMenu">‹ <span>LOBBY</span></button>
-        <div class="select-title"><small>SELECT YOUR</small><b>HERO</b></div>
-        <div class="select-mode-pill" id="selectModePill">CLASSIC 5V5</div>
+        <div class="select-title"><small>SELECT YOUR</small><b>OPERATOR</b></div>
+        <div class="select-mode-pill" id="selectModePill">TACTICAL 5V5</div>
         <div class="select-timer"><span>LOCK IN</span><b id="selectTimer">0:30</b></div>
       </header>
 
@@ -128,15 +130,15 @@
         <div class="roster-panel">
           <div class="role-filters" id="roleFilters">
             <button class="active" data-role="all">ALL</button>
-            <button data-role="Fighter">FIGHTER</button>
-            <button data-role="Marksman">MARKSMAN</button>
-            <button data-role="Mage">MAGE</button>
-            <button data-role="Tank">TANK</button>
+            <button data-role="Fighter">VANGUARD</button>
+            <button data-role="Marksman">RECON</button>
+            <button data-role="Mage">TECH</button>
+            <button data-role="Tank">JUGGERNAUT</button>
             <button data-role="Assassin">ASSASSIN</button>
             <button data-role="Support">SUPPORT</button>
           </div>
           <div class="hero-grid" id="heroGrid"></div>
-          <div class="select-note"><span>◈</span> Pick a hero that fits your team. Roles are auto-filled for bots.</div>
+          <div class="select-note"><span>◈</span> Every operator has unique health, armor, mobility, weapon handling, and tactical gear.</div>
         </div>
 
         <div class="hero-detail">
@@ -150,6 +152,7 @@
           <div class="detail-bottom">
             <p id="detailLore"></p>
             <div class="stat-row" id="detailStats"></div>
+            <div class="passive-line" id="detailPassive"></div>
             <div class="skin-row">
               <span>SKIN</span>
               <button class="skin active" data-skin="0" style="--skin:#7ee8d3"></button>
@@ -157,7 +160,8 @@
               <button class="skin" data-skin="2" style="--skin:#d46e9e"></button>
             </div>
             <div class="ability-preview" id="abilityPreview"></div>
-            <button class="primary-btn lock-btn" id="lockHeroBtn"><span>LOCK IN</span><small>READY FOR BATTLE</small></button>
+            <button class="ghost-btn wide" id="selectGunsmithBtn">CUSTOMIZE LOADOUT</button>
+            <button class="primary-btn lock-btn" id="lockHeroBtn"><span>LOCK IN</span><small>READY FOR DEPLOYMENT</small></button>
           </div>
         </div>
       </div>
@@ -168,13 +172,13 @@
       <div class="loading-bg"></div>
       <div class="loading-content">
         <div class="loading-crest">
-          <svg viewBox="0 0 100 100"><path d="M50 5 90 28v44L50 95 10 72V28Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 18 77 34v32L50 82 23 66V34Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M35 62V40l15-8 15 8v22l-15 8Z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 100 100"><path d="M50 5 90 28v44L50 95 10 72V28Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 18 77 34v32L50 82 23 66V34Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M28 42h30v7H44v5h13v7H28Z" fill="currentColor"/><path d="M58 45h12v13H58z" fill="currentColor"/></svg>
         </div>
-        <h2>ENTERING THE ARENA</h2>
-        <p id="loadingTip">Tip: Destroy the enemy crystal to win. Towers must fall first.</p>
+        <h2>DEPLOYING TO SECTOR 7</h2>
+        <p id="loadingTip">Tip: Aim for the head. Control recoil. Reload behind cover.</p>
         <div class="loading-bar"><span id="loadingFill"></span></div>
         <div class="loading-teams" id="loadingTeams"></div>
-        <div class="loading-status" id="loadingStatus">MATCHING TEAMS…</div>
+        <div class="loading-status" id="loadingStatus">MATCHING OPERATORS…</div>
       </div>
     </section>
 
@@ -189,9 +193,9 @@
         <div class="score-hud">
           <div class="team-score blue"><span>BLUE</span><b id="blueScore">0</b></div>
           <div class="score-center">
-            <div class="tower-track"><i id="blueTowers"></i><span>TOWERS</span><i id="redTowers"></i></div>
+            <div class="tower-track"><i id="blueTowers"></i><span>SCORE</span><i id="redTowers"></i></div>
             <div class="match-clock" id="matchClock">00:00</div>
-            <div class="score-label">CLASSIC 5V5</div>
+            <div class="score-label">TACTICAL 5V5</div>
           </div>
           <div class="team-score red"><b id="redScore">0</b><span>RED</span></div>
         </div>
@@ -203,20 +207,19 @@
       </div>
 
       <div class="announce" id="announce"></div>
-
       <div class="objective-bar" id="objectiveBar"></div>
 
       <div class="bottom-hud">
         <div class="player-panel">
           <div class="player-portrait" id="playerPortrait">S</div>
           <div class="player-bars">
-            <div class="player-name-row"><b id="hudHeroName">SHADE</b><span id="hudLevel">LV.1</span><span id="hudKda">0 / 0 / 0</span></div>
-            <div class="bar hp"><span id="hpFill"></span><i id="hpText">900 / 900</i></div>
-            <div class="bar mana"><span id="manaFill"></span><i id="manaText">100 / 100</i></div>
-            <div class="xp-bar"><span id="xpFill"></span></div>
+            <div class="player-name-row"><b id="hudHeroName">SHADE</b><span id="hudLevel">OPERATOR</span><span id="hudKda">0 / 0 / 0</span></div>
+            <div class="bar hp"><span id="hpFill"></span><i id="hpText">100 / 100</i></div>
+            <div class="weapon-readout">
+              <b id="hudWeapon">VANGUARD AR</b>
+              <span id="hudAmmo">30 / ∞</span>
+            </div>
           </div>
-          <div class="player-gold"><span>◆</span><b id="hudGold">500</b><small>GOLD</small></div>
-          <div class="item-slots" id="itemSlots"></div>
         </div>
 
         <div class="joystick-zone" id="joystickZone">
@@ -225,42 +228,49 @@
         </div>
 
         <div class="skill-zone">
-          <button class="battle-spell recall" id="recallBtn"><span>⌂</span><small>RECALL</small></button>
-          <button class="battle-spell heal" id="healBtn"><span>✚</span><small>HEAL</small></button>
-          <button class="skill-btn basic" id="basicBtn" data-key="A"><span class="skill-glyph">⚔</span><small>ATTACK</small></button>
+          <button class="battle-spell grenade" id="grenadeBtn"><span>✹</span><small>FRAG</small><i id="grenadeCount">2</i></button>
+          <button class="battle-spell reload" id="reloadBtn"><span>⟳</span><small>RELOAD</small></button>
+          <button class="skill-btn basic" id="basicBtn" data-key="LMB"><span class="skill-glyph">⌖</span><small>FIRE</small></button>
           <div class="abilities" id="abilityButtons"></div>
-          <button class="shop-btn" id="shopBtn"><span>⌂</span><b>SHOP</b><small>B</small></button>
+          <button class="shop-btn" id="loadoutBtn"><span>⌖</span><b>LOADOUT</b><small>B</small></button>
         </div>
       </div>
 
       <div class="desktop-hint" id="desktopHint">
-        <span><b>WASD</b> move</span><span><b>Q W E R</b> skills</span><span><b>B</b> shop</span><span><b>TAB</b> score</span>
+        <span><b>WASD</b> move</span><span><b>MOUSE</b> aim / fire</span><span><b>R</b> reload</span><span><b>G</b> grenade</span><span><b>Q E F X</b> skills</span><span><b>B</b> gunsmith</span><span><b>TAB</b> score</span>
       </div>
       <div class="quick-chat" id="quickChat"></div>
     </section>
 
-    <!-- ============ SHOP ============ -->
-    <div class="modal hidden" id="shopModal">
-      <div class="shop-panel">
+    <!-- ============ GUNSMITH ============ -->
+    <div class="modal hidden" id="gunsmithModal">
+      <div class="gunsmith-panel">
         <div class="shop-head">
-          <div><small>EQUIPMENT</small><h2>ITEM SHOP</h2></div>
-          <div class="shop-gold"><span>◆</span><b id="shopGold">500</b></div>
-          <button class="close-modal" id="closeShop">×</button>
+          <div><small>ARMORY</small><h2>GUNSMITH</h2></div>
+          <div class="shop-gold"><span>◆</span><b id="gunCredits">28,450</b></div>
+          <button class="close-modal" id="closeGunsmith">×</button>
         </div>
-        <div class="shop-body">
-          <div class="shop-cats" id="shopCats">
-            <button class="active" data-cat="all">ALL</button>
-            <button data-cat="Attack">ATTACK</button>
-            <button data-cat="Magic">MAGIC</button>
-            <button data-cat="Defense">DEFENSE</button>
-            <button data-cat="Movement">MOVE</button>
+        <div class="gunsmith-body">
+          <aside class="gun-list" id="gunList"></aside>
+          <div class="gun-main">
+            <div class="gun-preview" id="gunPreview"></div>
+            <div class="gun-name-row">
+              <div><b id="gunName">VANGUARD AR</b><span id="gunClass">ASSAULT RIFLE</span></div>
+              <div class="gun-dps"><span>BURST DPS</span><b id="gunDps">350</b></div>
+            </div>
+            <div class="gun-stats" id="gunStats"></div>
           </div>
-          <div class="shop-grid" id="shopGrid"></div>
-          <aside class="shop-side">
-            <h3>BUILD PATH</h3>
-            <div class="build-list" id="buildList"></div>
-            <div class="shop-tip">Tip: Counter-build the enemy. Defense items reduce burst damage.</div>
+          <aside class="attach-panel">
+            <h3>ATTACHMENTS</h3>
+            <div id="attachPanel"></div>
           </aside>
+        </div>
+        <div class="gunsmith-foot">
+          <div class="gunsmith-tip">Attachments change handling, accuracy, range, magazine size, and reload speed. Trade-offs are real.</div>
+          <div class="gunsmith-actions">
+            <button class="ghost-btn" id="gunsmithReset">RESET</button>
+            <button class="primary-btn" id="gunsmithEquip">EQUIP LOADOUT</button>
+          </div>
         </div>
       </div>
     </div>
@@ -268,7 +278,7 @@
     <!-- ============ SCOREBOARD ============ -->
     <div class="modal hidden" id="scoreModal">
       <div class="score-panel">
-        <div class="score-head"><h2>BATTLEFIELD</h2><span id="scoreMatchTime">00:00</span><button class="close-modal" id="closeScore">×</button></div>
+        <div class="score-head"><h2>COMBAT REPORT</h2><span id="scoreMatchTime">00:00</span><button class="close-modal" id="closeScore">×</button></div>
         <div id="scoreTeams"></div>
       </div>
     </div>
@@ -276,10 +286,11 @@
     <!-- ============ PAUSE ============ -->
     <div class="modal hidden" id="pauseModal">
       <div class="pause-panel">
-        <div class="pause-crest">✦</div>
+        <div class="pause-crest">⌖</div>
         <h2>PAUSED</h2>
-        <p>The arena waits for no one.</p>
-        <button class="primary-btn" id="resumeBtn">RESUME BATTLE</button>
+        <p>The operation continues when you do.</p>
+        <button class="primary-btn" id="resumeBtn">RESUME OPERATION</button>
+        <button class="ghost-btn wide" id="pauseLoadoutBtn">GUNSMITH</button>
         <button class="ghost-btn wide" id="pauseSettingsBtn">SETTINGS</button>
         <button class="ghost-btn wide danger" id="surrenderBtn">SURRENDER</button>
       </div>
@@ -289,9 +300,9 @@
     <div class="modal hidden" id="settingsModal">
       <div class="settings-panel">
         <div class="shop-head"><div><small>SYSTEM</small><h2>SETTINGS</h2></div><button class="close-modal" id="closeSettings">×</button></div>
-        <div class="setting-row"><div><b>Sound effects</b><span>Combat audio and announcements</span></div><button class="toggle on" data-setting="sfx"><i></i></button></div>
-        <div class="setting-row"><div><b>Music</b><span>Ambient arena soundtrack</span></div><button class="toggle on" data-setting="music"><i></i></button></div>
-        <div class="setting-row"><div><b>Screen shake</b><span>Impact feedback on abilities</span></div><button class="toggle on" data-setting="shake"><i></i></button></div>
+        <div class="setting-row"><div><b>Sound effects</b><span>Gunfire, grenades, and announcements</span></div><button class="toggle on" data-setting="sfx"><i></i></button></div>
+        <div class="setting-row"><div><b>Music</b><span>Ambient operation soundtrack</span></div><button class="toggle on" data-setting="music"><i></i></button></div>
+        <div class="setting-row"><div><b>Screen shake</b><span>Explosion and impact feedback</span></div><button class="toggle on" data-setting="shake"><i></i></button></div>
         <div class="setting-row"><div><b>Damage numbers</b><span>Show floating combat text</span></div><button class="toggle on" data-setting="damage"><i></i></button></div>
         <div class="setting-row"><div><b>Graphics quality</b><span>Effects density</span></div><select id="qualitySelect"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
         <div class="setting-actions"><button class="primary-btn" id="settingsDone">DONE</button></div>
@@ -303,19 +314,19 @@
       <div class="result-bg" id="resultBg"></div>
       <div class="result-content">
         <div class="result-kicker" id="resultKicker">VICTORY</div>
-        <h1 id="resultTitle">GLORIOUS</h1>
-        <p id="resultSub">The enemy crystal has fallen. The arena is yours.</p>
+        <h1 id="resultTitle">MISSION COMPLETE</h1>
+        <p id="resultSub">Sector 7 is secure. The enemy squad has been eliminated.</p>
         <div class="result-score"><span class="blue">BLUE <b id="resultBlue">0</b></span><i>VS</i><span class="red"><b id="resultRed">0</b> RED</span></div>
         <div class="result-stats">
           <div><span>DURATION</span><b id="resultDuration">00:00</b></div>
           <div><span>K / D / A</span><b id="resultKda">0 / 0 / 0</b></div>
-          <div><span>GOLD</span><b id="resultGold">0</b></div>
+          <div><span>ACCURACY</span><b id="resultGold">0%</b></div>
           <div><span>DAMAGE</span><b id="resultDamage">0</b></div>
         </div>
-        <div class="result-rewards"><span>✦</span> +120 BATTLE POINTS <span>◆</span> +40 DIAMONDS</div>
+        <div class="result-rewards"><span>✦</span> +120 BATTLE POINTS <span>◆</span> +40 CREDITS</div>
         <div class="result-actions">
           <button class="ghost-btn" id="resultLobby">RETURN TO LOBBY</button>
-          <button class="primary-btn" id="playAgainBtn">PLAY AGAIN</button>
+          <button class="primary-btn" id="playAgainBtn">REDEPLOY</button>
         </div>
       </div>
     </section>
@@ -324,6 +335,11 @@
     <div class="toast" id="toast"></div>
   </div>
 
+  <script src="data.js"></script>
+  <script src="art.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+  <script src="render.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
