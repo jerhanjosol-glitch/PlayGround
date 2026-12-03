@@ -53,26 +53,42 @@ let unlocked = !!saved.guardian;
 const collectedIds = new Set(saved.collected || []);
 petals = Math.min(5, Number(saved.petals) || 0); stars = Number(saved.stars) || 0;
 
-// Hero: handmade, rounded pieces keep the world friendly and readable.
+// Hero: a sculpted chibi character with big head, expressive face, hair, hoodie and tiny boots.
 const player = new THREE.Group(); player.position.set(0, 0, 12); scene.add(player);
 const avatar = new THREE.Group(); player.add(avatar);
-const body = makeMesh(new THREE.SphereGeometry(.48, 20, 16), mats.rose, avatar, 0, .87, 0); body.scale.set(.77, 1.02, .62);
-const hoodie = makeMesh(new THREE.SphereGeometry(.5, 20, 16), mat('#ee8da9'), avatar, 0, .92, -.08); hoodie.scale.set(.82, .88, .68);
-const head = new THREE.Group(); avatar.add(head); head.position.set(0, 1.68, -.04);
-makeMesh(new THREE.SphereGeometry(.49, 24, 20), mat('#ffe0c9'), head, 0, 0, 0);
-makeMesh(new THREE.SphereGeometry(.52, 22, 16), mat('#744b55'), head, 0, .15, -.08).scale.set(1.02, .62, .94);
-// face points toward -Z
-for (const x of [-.17, .17]) {
-  makeMesh(new THREE.SphereGeometry(.045, 12, 10), mats.dark, head, x, -.035, -.455);
-  makeMesh(new THREE.SphereGeometry(.013, 8, 8), mats.white, head, x - .012, -.018, -.489);
+const hoodie = makeMesh(new THREE.SphereGeometry(.52, 24, 18), mat('#ee8da9'), avatar, 0, .86, -.04); hoodie.scale.set(.9, 1.05, .72);
+makeMesh(new THREE.CylinderGeometry(.34, .46, .46, 18), mat('#ef9ab1'), avatar, 0, .62, -.03);
+makeMesh(new THREE.SphereGeometry(.18, 16, 12), mats.cream, avatar, 0, .82, -.48).scale.set(.85, 1.15, .35);
+const head = new THREE.Group(); avatar.add(head); head.position.set(0, 1.62, -.02);
+makeMesh(new THREE.SphereGeometry(.58, 28, 22), mat('#ffe3cf'), head, 0, 0, 0).scale.set(.94, 1, .9);
+// Puffy chocolate-brown hair cap, side locks and bangs.
+makeMesh(new THREE.SphereGeometry(.61, 24, 18, 0, Math.PI * 2, 0, Math.PI * .58), mat('#744b55'), head, 0, .16, -.03).scale.set(1.04, .82, 1);
+for (const x of [-.38, -.28, -.18, .18, .28, .38]) {
+  makeMesh(new THREE.CapsuleGeometry(.085, .18, 6, 10), mat('#744b55'), head, x, -.05 - Math.abs(x) * .12, -.43).rotation.z = x * .15;
 }
-const smile = makeMesh(new THREE.TorusGeometry(.065, .012, 8, 16, Math.PI), mat('#bd7180'), head, 0, -.15, -.466);
-smile.rotation.z = Math.PI;
+makeMesh(new THREE.CapsuleGeometry(.09, .18, 6, 10), mat('#744b55'), head, -.52, -.18, -.18).rotation.z = .25;
+makeMesh(new THREE.CapsuleGeometry(.09, .18, 6, 10), mat('#744b55'), head, .52, -.18, -.18).rotation.z = -.25;
+// Face points toward -Z.
+for (const x of [-.19, .19]) {
+  makeMesh(new THREE.SphereGeometry(.055, 14, 10), mats.dark, head, x, -.055, -.51).scale.set(.78, 1.12, .55);
+  makeMesh(new THREE.SphereGeometry(.014, 8, 8), mats.white, head, x - .018, -.028, -.552);
+}
+makeMesh(new THREE.SphereGeometry(.028, 10, 8), mat('#e49aa7'), head, -.31, -.19, -.49).scale.set(1.3, .55, .35);
+makeMesh(new THREE.SphereGeometry(.028, 10, 8), mat('#e49aa7'), head, .31, -.19, -.49).scale.set(1.3, .55, .35);
+const smile = makeMesh(new THREE.TorusGeometry(.075, .012, 8, 16, Math.PI), mat('#bd7180'), head, 0, -.16, -.515); smile.rotation.z = Math.PI;
 const feet = [];
-for (const x of [-.23, .23]) feet.push(makeMesh(new THREE.SphereGeometry(.22, 14, 12), mat('#fff3ef'), avatar, x, .18, -.03));
+for (const x of [-.24, .24]) {
+  const leg = makeMesh(new THREE.CapsuleGeometry(.11, .24, 6, 10), mat('#ffe0c9'), avatar, x, .34, -.01); leg.rotation.x = -.05;
+  feet.push(makeMesh(new THREE.SphereGeometry(.22, 16, 12), mat('#fff3ef'), avatar, x, .15, -.1));
+}
 const arms = [];
-for (const x of [-.48, .48]) { const arm = makeMesh(new THREE.SphereGeometry(.18, 14, 12), mat('#ef9bb0'), avatar, x, 1.05, -.04); arm.scale.set(.75, 1.35, .78); arms.push(arm); }
-const bow = makeMesh(new THREE.SphereGeometry(.13, 12, 10), mats.rose, head, 0, .44, .03); bow.scale.set(1.4, .75, .5);
+for (const x of [-.58, .58]) {
+  const arm = makeMesh(new THREE.CapsuleGeometry(.15, .34, 8, 12), mat('#ef9bb0'), avatar, x, 1.02, -.04); arm.rotation.z = x > 0 ? -.12 : .12; arms.push(arm);
+  makeMesh(new THREE.SphereGeometry(.16, 12, 10), mat('#ffe3cf'), avatar, x * 1.02, .72, -.08);
+}
+// Heart hair clip.
+makeMesh(new THREE.SphereGeometry(.105, 12, 10), mats.rose, head, -.43, .43, -.28).scale.set(1.1, .9, .45);
+makeMesh(new THREE.SphereGeometry(.105, 12, 10), mats.rose, head, -.55, .38, -.28).scale.set(.9, 1.1, .45);
 const wand = new THREE.Group(); avatar.add(wand); wand.position.set(.56, 1.12, -.18);
 makeMesh(new THREE.CylinderGeometry(.035, .05, .72, 10), mat('#d4a875'), wand, 0, .05, 0).rotation.z = -.16;
 const wandStar = makeMesh(new THREE.OctahedronGeometry(.16), mats.gold, wand, 0, .43, -.02); wandStar.material.emissive = new THREE.Color('#ffc95e');
@@ -329,20 +345,25 @@ window.addEventListener('keydown', (event) => {
   if (key === ' ' && started && !paused && jumps < 2) { yVelocity = jumps === 0 ? 8.3 : 7.3; jumps++; grounded = false; playPing(520, .08); }
   if ((key === 'shift' || key === 'control') && started && !paused) { dashTime = .2; invuln = Math.max(invuln, .32); }
   if (key === 'q') heal(); if (key === 'f') loveBurst(); if (key === 'e') interact();
-  if (key === 'j') fireWand();
+  if (key === 'j') { fireWand(); const target = nearestEnemy(); if (target) { const d = target.group.position.clone().sub(player.position); d.y = 0; if (d.lengthSq() > .01) player.rotation.y = Math.atan2(d.x, d.z); } }
 });
 window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
 window.addEventListener('blur', () => keys.clear());
 let pointerStart = null;
-canvas.addEventListener('pointerdown', (event) => { pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId }; canvas.setPointerCapture(event.pointerId); });
+canvas.addEventListener('pointerdown', (event) => {
+  pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId, moved: false };
+  canvas.setPointerCapture(event.pointerId);
+});
 canvas.addEventListener('pointermove', (event) => {
-  if (!pointerStart || pointerStart.id !== event.pointerId || event.pointerType === 'touch') return;
+  if (!pointerStart || pointerStart.id !== event.pointerId) return;
   const dx = event.clientX - pointerStart.x, dy = event.clientY - pointerStart.y;
-  if (event.buttons) { camYaw -= dx * .006; camPitch = THREE.MathUtils.clamp(camPitch + dy * .0035, -.28, .42); }
+  if (Math.abs(dx) + Math.abs(dy) > 3) pointerStart.moved = true;
+  camYaw -= dx * .006;
+  camPitch = THREE.MathUtils.clamp(camPitch + dy * .0035, -.28, .42);
   pointerStart.x = event.clientX; pointerStart.y = event.clientY;
 });
 canvas.addEventListener('pointerup', (event) => {
-  if (pointerStart && Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) < 8 && event.button === 0) fireWand();
+  if (pointerStart && !pointerStart.moved && event.pointerType === 'mouse' && event.button === 0) fireWand();
   pointerStart = null;
 });
 canvas.addEventListener('contextmenu', (event) => event.preventDefault());
@@ -363,15 +384,30 @@ document.querySelectorAll('.outfit').forEach((button) => button.addEventListener
   setOutfit(name); updateHud();
 }));
 $('#sound-btn').addEventListener('click', () => { soundOn = !soundOn; $('#sound-btn').textContent = soundOn ? '♫' : '♪'; toast(soundOn ? 'A little music, please! ♫' : 'Quiet garden sounds.'); if (soundOn) playPing(); });
-document.querySelectorAll('[data-key]').forEach((button) => {
-  const key = button.dataset.key;
-  button.addEventListener('pointerdown', (event) => { event.preventDefault(); keys.add(key); });
-  for (const name of ['pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(name, () => keys.delete(key));
-});
+const joystick = $('#joystick'), joystickKnob = $('#joystick-knob');
+const joystickInput = { x: 0, y: 0, id: null };
+function updateJoystick(event) {
+  const rect = joystick.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  let dx = event.clientX - cx, dy = event.clientY - cy;
+  const max = rect.width * .34, length = Math.hypot(dx, dy);
+  if (length > max) { dx = dx / length * max; dy = dy / length * max; }
+  joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+  joystickInput.x = dx / max; joystickInput.y = dy / max;
+}
+joystick.addEventListener('pointerdown', (event) => { event.preventDefault(); joystickInput.id = event.pointerId; joystick.setPointerCapture(event.pointerId); updateJoystick(event); });
+joystick.addEventListener('pointermove', (event) => { if (event.pointerId === joystickInput.id) updateJoystick(event); });
+function releaseJoystick(event) {
+  if (event.pointerId !== joystickInput.id) return;
+  joystickInput.id = null; joystickInput.x = 0; joystickInput.y = 0; joystickKnob.style.transform = 'translate(0, 0)';
+}
+joystick.addEventListener('pointerup', releaseJoystick); joystick.addEventListener('pointercancel', releaseJoystick);
 document.querySelectorAll('[data-action]').forEach((button) => button.addEventListener('pointerdown', (event) => {
-  event.preventDefault(); const action = button.dataset.action;
+  event.preventDefault(); event.stopPropagation(); const action = button.dataset.action;
   if (action === 'jump' && jumps < 2) { yVelocity = jumps === 0 ? 8.3 : 7.3; jumps++; }
-  if (action === 'attack') fireWand(); if (action === 'dash') { dashTime = .2; invuln = .32; }
+  if (action === 'attack') fireWand();
+  if (action === 'aim') { fireWand(); const target = nearestEnemy(); if (target) { const d = target.group.position.clone().sub(player.position); d.y = 0; if (d.lengthSq() > .01) player.rotation.y = Math.atan2(d.x, d.z); } }
+  if (action === 'dash') { dashTime = .2; invuln = .32; }
 }));
 
 window.addEventListener('resize', () => {
@@ -403,6 +439,8 @@ function animate() {
       if (keys.has('s') || keys.has('arrowdown')) forward -= 1;
       if (keys.has('a') || keys.has('arrowleft')) right -= 1;
       if (keys.has('d') || keys.has('arrowright')) right += 1;
+      forward -= joystickInput.y;
+      right += joystickInput.x;
       const length = Math.hypot(forward, right);
       if (length > 0) {
         forward /= length; right /= length;
