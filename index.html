@@ -105,9 +105,11 @@ function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
 setupLevel();
 
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.033),t=clock.elapsedTime;if(mode==='play'){const d=layouts[level];
- let vx=(keys.right?1:0)-(keys.left?1:0)+(keys.joyX||0);let vz=(keys.forward?1:0)-(keys.back?1:0)-(keys.joyY||0);
- const cameraFlat=new THREE.Vector3(Math.sin(lastYaw),0,Math.cos(lastYaw)).normalize();const cameraSide=new THREE.Vector3(cameraFlat.z,0,-cameraFlat.x);
- let worldX=vx*cameraFlat.z+vz*cameraFlat.x;let worldZ=vz*cameraFlat.z-vx*cameraFlat.x;
+ let screenX=(keys.right?1:0)-(keys.left?1:0)+(keys.joyX||0);
+ let screenY=-(keys.forward?1:0)+(keys.back?1:0)+(keys.joyY||0);
+ const cos=Math.cos(lastYaw),sin=Math.sin(lastYaw);
+ let worldX=screenX*cos+screenY*sin;
+ let worldZ=-screenX*sin+screenY*cos;
  const length=Math.hypot(worldX,worldZ);if(length>1){worldX/=length;worldZ/=length}
  if(length>.08){player.position.x+=worldX*5.2*dt;player.position.z+=worldZ*5.2*dt;player.scale.x=worldX<-.08?-1:worldX>.08?1:player.scale.x;player.rotation.z=Math.sin(t*10)*.04}
  player.position.x=clamp(player.position.x,0,d.length-2);player.position.z=clamp(player.position.z,-7,7);
