@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <title>Legends: Bang Bang — 5v5 Arena</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════ LOBBY ═══════════════════════ -->
+  <section id="lobby" class="screen active">
+    <div class="lobby-atmosphere" aria-hidden="true">
+      <div class="aurora a1"></div>
+      <div class="aurora a2"></div>
+      <div class="lobby-sigil"></div>
+      <div class="fog f1"></div>
+      <div class="fog f2"></div>
+      <div class="rays"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-crest">
+          <svg viewBox="0 0 48 56" aria-hidden="true">
+            <defs><linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e3a4"/><stop offset=".5" stop-color="#d8a84e"/><stop offset="1" stop-color="#8b5f1e"/></linearGradient></defs>
+            <path d="M24 2 45 10v18c0 12-8.5 20.5-21 26C11.5 48.5 3 40 3 28V10Z" fill="none" stroke="url(#crestGold)" stroke-width="2.4"/>
+            <path d="M24 8 39 14v14c0 9-6 15.8-15 20-9-4.2-15-11-15-20V14Z" fill="#0b1527" stroke="#d8a84e" stroke-width="1"/>
+            <path d="M15 31.5 24 14l9 17.5-9 7Z" fill="url(#crestGold)"/>
+            <path d="M24 17v17M18 29l6 5 6-5" fill="none" stroke="#0a1222" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="brand-text"><strong>LEGENDS</strong><span>BANG BANG</span></div>
+      </div>
+
+      <div class="season-chip">
+        <span class="season-dot"></span>
+        <div><small>SEASON 36</small><b>DAWN OF HEROES</b></div>
+        <div class="season-days">42d left</div>
+      </div>
+
+      <div class="top-actions">
+        <button class="currency" id="btnDiamonds" title="Diamonds">
+          <i class="gem"></i><span>12,480</span><em>+</em>
+        </button>
+        <button class="currency" id="btnCoins" title="Battle points">
+          <i class="coin"></i><span>86,300</span><em>+</em>
+        </button>
+        <button class="icon-btn" id="btnMail" title="Mail">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v13H3z"/><path d="m3 7 9 7 9-7"/></svg>
+          <span class="badge">2</span>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+        </button>
+        <button class="profile" id="btnProfile">
+          <div class="profile-ring">
+            <div class="avatar" id="profileAvatar">N</div>
+            <span class="online"></span>
+          </div>
+          <div class="profile-copy"><b>NOVA</b><small>MYTHIC · 32 ★</small></div>
+        </button>
+      </div>
+    </header>
+
+    <aside class="rail">
+      <nav>
+        <button class="rail-btn active" data-nav="play"><svg viewBox="0 0 24 24"><path d="M4 5 20 12 4 19Z"/></svg><span>Play</span></button>
+        <button class="rail-btn" data-nav="heroes"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Heroes</span></button>
+        <button class="rail-btn" data-nav="skins"><svg viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><span>Skins</span></button>
+        <button class="rail-btn" data-nav="store"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 13H5Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Store</span></button>
+        <button class="rail-btn" data-nav="events"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-6 8 6v11"/><path d="M9 20v-7h6v7"/></svg><span>Events</span></button>
+      </nav>
+      <button class="rail-btn rail-help" data-nav="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1.2-1.5 2.5"/><circle cx="12" cy="17.5" r=".7" fill="currentColor"/></svg><span>Guide</span></button>
+    </aside>
+
+    <main class="lobby-main">
+      <section class="hero-showcase">
+        <div class="showcase-copy">
+          <div class="eyebrow hero-eyebrow"><span class="line"></span><span id="showcaseRole">FIGHTER · DAWN GUARD</span></div>
+          <h1 id="showcaseName">AURELIA</h1>
+          <div class="showcase-sub">
+            <span id="showcaseTitle">THE BLADE OF DAWN</span>
+            <span class="diff" id="showcaseDiff">◆◆◇</span>
+          </div>
+          <p class="showcase-lore" id="showcaseLore">“When the last light falls, I will be the dawn that rises.”</p>
+          <div class="showcase-stats" id="showcaseStats">
+            <div><span>DAMAGE</span><i style="--v:82%"></i></div>
+            <div><span>SURVIVAL</span><i style="--v:64%"></i></div>
+            <div><span>DIFFICULTY</span><i style="--v:42%"></i></div>
+          </div>
+          <div class="showcase-actions">
+            <button class="btn-ghost" id="btnViewHero">HERO DETAILS</button>
+            <button class="btn-ghost" id="btnViewSkins">SKINS <b class="tiny-count">3</b></button>
+          </div>
+        </div>
+
+        <div class="showcase-stage">
+          <div class="stage-halo"></div>
+          <div class="stage-runes">
+            <div class="rune-ring r1"></div>
+            <div class="rune-ring r2"></div>
+            <div class="rune-ticks"></div>
+          </div>
+          <div class="showcase-art" id="showcaseArt"></div>
+          <div class="stage-pedestal"><span></span></div>
+          <div class="stage-particles" id="stageParticles"></div>
+          <div class="stage-label"><span>ASCENDED</span><b>LEGEND</b><small>HERO LEVEL 1</small></div>
+        </div>
+      </section>
+
+      <aside class="mode-panel">
+        <div class="rank-card">
+          <div class="rank-emblem">
+            <svg viewBox="0 0 80 92" aria-hidden="true">
+              <defs><linearGradient id="rankGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e6b0"/><stop offset=".55" stop-color="#d9a748"/><stop offset="1" stop-color="#7e4f17"/></linearGradient></defs>
+              <path d="M40 3 72 16v26c0 20-13 35-32 44C21 77 8 62 8 42V16Z" fill="#0a1322" stroke="url(#rankGrad)" stroke-width="2"/>
+              <path d="M40 17 56 28v15c0 11-7 20-16 25-9-5-16-14-16-25V28Z" fill="url(#rankGrad)" opacity=".2"/>
+              <path d="m26 51 14-24 14 24-14 10Z" fill="url(#rankGrad)"/>
+              <path d="M40 21v33" stroke="#0a1220" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="rank-copy">
+            <small>RANKED SEASON</small>
+            <b>MYTHIC GLORY</b>
+            <div class="rank-stars"><span>★★★★</span><span class="dim">★</span><em>32 / 50</em></div>
+          </div>
+          <button class="rank-info" id="btnRankInfo">i</button>
+        </div>
+
+        <div class="panel-heading">
+          <div><small>SELECT MODE</small><h2>BATTLE ARENA</h2></div>
+          <span class="live-pill"><i></i> LIVE</span>
+        </div>
+
+        <div class="mode-list" id="modeList">
+          <button class="mode-card selected" data-mode="classic">
+            <div class="mode-icon classic"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M8 4h12v12"/><path d="M4 12v8h8"/></svg></div>
+            <div class="mode-copy"><b>CLASSIC</b><span>5 VS 5 · DAWN MAP</span></div>
+            <div class="mode-check"><span>✓</span></div>
+          </button>
+          <button class="mode-card" data-mode="ranked">
+            <div class="mode-icon ranked"><svg viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg></div>
+            <div class="mode-copy"><b>RANKED</b><span>CLIMB TO MYTHIC</span></div>
+            <div class="mode-check"><span>✓</span></div>
+          </button>
+          <button class="mode-card" data-mode="brawl">
+            <div class="mode-icon brawl"><svg viewBox="0 0 24 24"><path d="M5 21 12 3l7 18M8 14h8"/></svg></div>
+            <div class="mode-copy"><b>BRAWL</b><span>ONE LANE · NONSTOP</span></div>
+            <div class="mode-check"><span>✓</span></div>
+          </button>
+        </div>
+
+        <button class="play-btn" id="btnPlay">
+          <span class="play-shine"></span>
+          <span class="play-icon"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg></span>
+          <span class="play-copy"><b>ENTER BATTLE</b><small>5 VS 5 · CLASSIC</small></span>
+          <span class="play-key">↵</span>
+        </button>
+
+        <div class="panel-footer">
+          <div class="party"><div class="party-avatars"><span>N</span><span>K</span><span>+</span></div><p><b>PARTY</b><small>2 / 5 players</small></p></div>
+          <div class="ping"><i></i><span>24 ms</span></div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="hero-dock">
+      <div class="dock-head">
+        <div><small>THE ROSTER</small><b>CHOOSE YOUR LEGEND</b></div>
+        <div class="dock-filters">
+          <button class="active" data-filter="all">ALL</button>
+          <button data-filter="Fighter">FIGHTER</button>
+          <button data-filter="Marksman">MARKSMAN</button>
+          <button data-filter="Mage">MAGE</button>
+          <button data-filter="Assassin">ASSASSIN</button>
+          <button data-filter="Tank">TANK</button>
+          <button data-filter="Support">SUPPORT</button>
+        </div>
+        <div class="dock-counter"><b id="rosterCount">06</b><span>/ 06</span></div>
+      </div>
+      <div class="hero-dock-list" id="heroDock"></div>
+    </section>
+  </section>
+
+  <!-- ═══════════════════════ HERO SELECT ═══════════════════════ -->
+  <section id="heroSelect" class="screen">
+    <div class="select-bg" id="selectBg"></div>
+    <div class="select-vignette"></div>
+    <header class="select-top">
+      <button class="back-btn" id="btnSelectBack"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span>LOBBY</span></button>
+      <div class="select-heading"><small id="selectMode">CLASSIC · 5 VS 5</small><h1>HERO SELECT</h1></div>
+      <div class="select-timer"><span id="selectTimer">20</span><small>SECONDS</small></div>
+    </header>
+
+    <div class="select-layout">
+      <aside class="team-panel team-blue">
+        <div class="team-head"><span class="team-emblem blue">◈</span><div><small>BLUE SIDE</small><b>YOUR TEAM</b></div><em>3 / 5</em></div>
+        <div class="team-slots" id="allySlots"></div>
+        <div class="team-tip"><svg viewBox="0 0 24 24"><path d="M12 2v20M5 9l7-7 7 7"/></svg><span>Balance damage and defense.</span></div>
+      </aside>
+
+      <main class="select-hero">
+        <div class="select-glow" id="selectGlow"></div>
+        <div class="select-art" id="selectArt"></div>
+        <div class="select-runes"><div></div><div></div><div></div></div>
+        <div class="select-detail">
+          <div class="eyebrow"><span class="line"></span><span id="selectRole">FIGHTER · DAWN GUARD</span></div>
+          <h2 id="selectName">AURELIA</h2>
+          <p id="selectTitle">THE BLADE OF DAWN</p>
+          <div class="select-stats" id="selectStats"></div>
+          <div class="skill-row" id="selectSkills"></div>
+          <p class="select-quote" id="selectQuote">“When the last light falls, I will be the dawn that rises.”</p>
+        </div>
+      </main>
+
+      <aside class="team-panel team-red">
+        <div class="team-head"><span class="team-emblem red">◈</span><div><small>RED SIDE</small><b>OPPONENTS</b></div><em>5 / 5</em></div>
+        <div class="team-slots" id="enemySlots"></div>
+        <div class="enemy-warning"><span>!</span><p>Enemy team is ready. Choose wisely.</p></div>
+      </aside>
+    </div>
+
+    <div class="select-bottom">
+      <div class="pool-head"><small>AVAILABLE LEGENDS</small><div class="pool-filter" id="poolFilters"><button class="active" data-role="all">ALL</button><button data-role="Fighter">FIGHTER</button><button data-role="Marksman">MARKSMAN</button><button data-role="Mage">MAGE</button><button data-role="Assassin">ASSASSIN</button><button data-role="Tank">TANK</button><button data-role="Support">SUPPORT</button></div></div>
+      <div class="select-pool" id="selectPool"></div>
+      <div class="select-actions">
+        <div class="lock-info"><small>SELECTED</small><b id="lockName">AURELIA</b></div>
+        <button class="lock-btn" id="btnLock"><span class="play-shine"></span><b>LOCK IN</b><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ MATCH ═══════════════════════ -->
+  <section id="matchScreen" class="screen">
+    <canvas id="gameCanvas"></canvas>
+    <div id="gameHud" class="game-hud">
+      <div class="match-topbar">
+        <div class="team-score blue"><span class="team-mark">◈</span><b id="blueScore">0</b></div>
+        <div class="match-clock"><small>CLASSIC</small><b id="matchTimer">00:00</b><span id="objectiveState">LANING PHASE</span></div>
+        <div class="team-score red"><b id="redScore">0</b><span class="team-mark">◈</span></div>
+      </div>
+
+      <div class="hud-left-top">
+        <div class="minimap-wrap">
+          <canvas id="minimap" width="360" height="360"></canvas>
+          <div class="minimap-frame"></div>
+          <div class="minimap-label"><span>DAWNLAND</span><em id="minimapTime">00:00</em></div>
+          <button class="minimap-expand" id="btnMiniExpand" title="Expand map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
+        </div>
+        <div class="player-panel">
+          <div class="pp-avatar" id="ppAvatar">A</div>
+          <div class="pp-copy"><div><b id="ppLevel">1</b><span id="ppName">AURELIA</span><em id="ppRole">FIGHTER</em></div><div class="pp-bars"><i class="hp"><span id="ppHp"></span></i><i class="xp"><span id="ppXp"></span></i></div></div>
+          <div class="pp-gold"><i class="coin"></i><span id="ppGold">0</span></div>
+        </div>
+        <div class="stat-strip">
+          <span><small>K</small><b id="statK">0</b></span><span class="slash">/</span><span><small>D</small><b id="statD">0</b></span><span class="slash">/</span><span><small>A</small><b id="statA">0</b></span>
+          <span class="stat-div"></span><span><small>CS</small><b id="statCS">0</b></span>
+        </div>
+      </div>
+
+      <div class="hud-center-top">
+        <div class="kill-feed" id="killFeed"></div>
+        <div class="announce" id="announce"></div>
+      </div>
+
+      <div class="hud-right-top">
+        <div class="objective-track" id="objectiveTrack">
+          <div class="obj-icon"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 3 7 7 0 5-7 11-7 11S5 15 5 10c0-4 3-7 7-7Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><small>NEXT OBJECTIVE</small><b id="objectiveName">TURTLE</b><span id="objectiveTimer">01:30</span></div>
+        </div>
+        <button class="hud-icon" id="btnQuickChat" title="Quick chat"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4Z"/><path d="M8 9h8M8 12h5"/></svg></button>
+        <button class="hud-icon" id="btnScoreboard" title="Scoreboard (Tab)"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><circle cx="10" cy="19" r="1.5" fill="currentColor"/></svg></button>
+        <button class="hud-icon" id="btnPause" title="Menu (Esc)"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg></button>
+      </div>
+
+      <div class="hud-left-bottom">
+        <div class="joystick-zone" id="joystickZone">
+          <div class="joystick-ring"><div class="joystick-arrows">▲<span>◀</span><span>▶</span>▼</div><div class="joystick-knob" id="joystickKnob"></div></div>
+          <span class="stick-hint">MOVE</span>
+        </div>
+      </div>
+
+      <div class="hud-center-bottom">
+        <div class="quick-bar">
+          <button id="btnRecall" title="Recall (B)"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v5M21 12h-5"/></svg><span>RECALL</span><i id="recallCd"></i></button>
+          <button id="btnHeal" title="Heal (H)"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.7 4.7 0 0 1 8-3.3A4.7 4.7 0 0 1 20 10c0 6.2-8 11-8 11Z"/><path d="M8 11h8M12 7v8"/></svg><span>HEAL</span><i id="healCd"></i></button>
+          <button id="btnShop" title="Shop (P)"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 13H5Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span>SHOP</span></button>
+        </div>
+        <div class="battle-spell"><span>FLICKER</span><small>90s</small><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></svg></div>
+      </div>
+
+      <div class="hud-right-bottom">
+        <div class="attack-zone">
+          <button class="attack-btn" id="btnAttack"><span class="target-ring"></span><svg viewBox="0 0 24 24"><path d="m4 20 5.5-5.5M14 4l6 6M9 9l6-6 6 6-6 6zM4 14l6 6M8 12l4 4"/></svg><small>AUTO</small></button>
+        </div>
+        <div class="ability-cluster" id="abilityCluster"></div>
+      </div>
+
+      <div class="respawn-screen" id="respawnScreen">
+        <div class="death-skull">☠</div>
+        <small>YOU HAVE FALLEN</small>
+        <b id="respawnTimer">6</b>
+        <span>RESPAWNING</span>
+      </div>
+
+      <div class="match-hint" id="matchHint"><kbd>WASD</kbd> to move <span>·</span> <kbd>Q W E R</kbd> abilities <span>·</span> <kbd>Space</kbd> attack <span>·</span> <kbd>P</kbd> shop</div>
+      <div class="status-toast" id="statusToast"></div>
+      <div class="damage-vignette" id="damageVignette"></div>
+    </div>
+
+    <div class="match-overlay countdown-overlay" id="countdownOverlay">
+      <div class="versus-row"><div class="v-team blue"><small>BLUE SIDE</small><b>DAWN GUARD</b></div><div class="v-mark">VS</div><div class="v-team red"><small>RED SIDE</small><b>NIGHTFALL</b></div></div>
+      <div class="countdown-ring"><span id="countdownNumber">3</span></div>
+      <div class="countdown-tip">Destroy the enemy base. Protect your lane.</div>
+    </div>
+
+    <div class="scoreboard-modal" id="scoreboard">
+      <div class="scoreboard-head"><div><small>BATTLE STATISTICS</small><h2>SCOREBOARD</h2></div><button id="btnCloseScore">✕</button></div>
+      <div class="scoreboard-teams">
+        <div class="sb-team"><div class="sb-team-head blue"><span>BLUE SIDE</span><b id="sbBlueKills">0 KILLS</b></div><div id="sbBlue"></div></div>
+        <div class="sb-team"><div class="sb-team-head red"><span>RED SIDE</span><b id="sbRedKills">0 KILLS</b></div><div id="sbRed"></div></div>
+      </div>
+      <div class="scoreboard-foot"><span>Press <kbd>TAB</kbd> to close</span><span id="sbGold">TEAM GOLD 0 — 0</span></div>
+    </div>
+
+    <div class="shop-modal" id="shop">
+      <div class="shop-head">
+        <div><small>EQUIPMENT</small><h2>ARMORY</h2></div>
+        <div class="shop-gold"><i class="coin"></i><b id="shopGold">0</b><span>GOLD</span></div>
+        <button id="btnCloseShop">✕</button>
+      </div>
+      <div class="shop-body">
+        <div class="shop-build">
+          <div class="build-head"><small>YOUR BUILD</small><span id="buildCount">0 / 6</span></div>
+          <div class="build-slots" id="buildSlots"></div>
+          <div class="build-tip"><span>◈</span><p id="buildTip">Recommended: burst damage and sustain. Buy items to power up your legend.</p></div>
+        </div>
+        <div class="shop-catalog">
+          <div class="shop-tabs" id="shopTabs"><button class="active" data-cat="all">ALL</button><button data-cat="Attack">ATTACK</button><button data-cat="Magic">MAGIC</button><button data-cat="Defense">DEFENSE</button><button data-cat="Movement">MOVEMENT</button></div>
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+        <aside class="shop-detail" id="shopDetail"><div class="empty-detail"><span>◈</span><p>Select an item to inspect its power.</p></div></aside>
+      </div>
+      <div class="shop-foot"><span>Purchases are delivered instantly in the arena.</span><button id="btnSell" class="sell-btn" disabled>SELL SELECTED</button></div>
+    </div>
+
+    <div class="result-screen" id="resultScreen">
+      <div class="result-bg"></div>
+      <div class="result-content">
+        <div class="result-kicker" id="resultKicker">VICTORY</div>
+        <h1 id="resultTitle">GLORIOUS</h1>
+        <p id="resultSub">The Dawn Guard conquers the arena.</p>
+        <div class="result-stats">
+          <div class="result-hero" id="resultHero"></div>
+          <div class="result-numbers">
+            <div><small>KILLS</small><b id="resKills">0</b></div>
+            <div><small>DEATHS</small><b id="resDeaths">0</b></div>
+            <div><small>ASSISTS</small><b id="resAssists">0</b></div>
+            <div><small>DAMAGE</small><b id="resDamage">0</b></div>
+          </div>
+        </div>
+        <div class="result-rewards">
+          <div class="mvp-badge"><span>MVP</span><small>MATCH</small></div>
+          <div><small>BATTLE POINTS</small><b>+<span id="resBp">120</span></b></div>
+          <div><small>EXPERIENCE</small><b>+<span id="resXp">80</span></b></div>
+          <div><small>RANK</small><b id="resRank">+1 ★</b></div>
+        </div>
+        <div class="result-actions"><button class="btn-ghost" id="btnResultLobby">RETURN TO LOBBY</button><button class="lock-btn" id="btnResultAgain">PLAY AGAIN</button></div>
+        <p class="result-note">Fan-made tribute. All heroes, art, and UI are original creations.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-layer" id="modalLayer">
+    <div class="modal" id="genericModal">
+      <div class="modal-head"><div><small id="modalKicker">LEGENDS</small><h2 id="modalTitle">SETTINGS</h2></div><button id="modalClose">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <div class="rotate-notice"><span>↻</span><p>Rotate your device for the full arena experience.</p></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
