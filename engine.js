@@ -1248,35 +1248,42 @@ function randomOpenPoint(minX = 500, maxX = 2500, minY = 500, maxY = 2500) {
   return { x: 1500, y: 1500 };
 }
 
-/* Move a bot toward a goal using grid pathfinding, with a nudge when wedged. */
+/* Move a bot toward a goal using grid pathfinding, with a stable side-slide when wedged. */
 function advanceToGoal(hero, goal, dt, speedMult) {
   hero.pathTimer -= dt;
   const goalMoved = !hero.pathGoal || Math.hypot(hero.pathGoal.x - goal.x, hero.pathGoal.y - goal.y) > 90;
   if (!hero.path || !hero.path.length || goalMoved || hero.pathTimer <= 0) {
     hero.path = findPath(hero.x, hero.y, goal.x, goal.y);
     hero.pathGoal = { x: goal.x, y: goal.y };
-    hero.pathTimer = .55;
+    hero.pathTimer = 1;
   }
   if (hero.path) {
     while (hero.path.length > 1 && Math.hypot(hero.path[0].x - hero.x, hero.path[0].y - hero.y) < 26) hero.path.shift();
     if (hero.path.length === 1 && Math.hypot(hero.path[0].x - hero.x, hero.path[0].y - hero.y) < 26) hero.path = null;
   }
+
   const node = hero.path && hero.path.length ? hero.path[0] : goal;
   const ang = angleTo(hero, node);
   const x0 = hero.x, y0 = hero.y;
   moveHero(hero, Math.cos(ang), Math.sin(ang), dt, speedMult);
   const moved = Math.hypot(hero.x - x0, hero.y - y0);
+
   if (moved < .3) {
-    const alt = ang + (hero.strafeDir > 0 ? 1.2 : -1.2);
-    moveHero(hero, Math.cos(alt), Math.sin(alt), dt, 1);
-    hero.stuckTimer += dt;
-    if (hero.stuckTimer > .6) {
+    hero.stuckTimer = (hero.stuckTimer || 0) + dt;
+    // Commit to one side for a full second rather than flipping every frame.
+    if (!hero.nudgeSide) hero.nudgeSide = hero.strafeDir || (Math.random() < .5 ? -1 : 1);
+    const alt = ang + hero.nudgeSide * Math.PI / 2;
+    moveHero(hero, Math.cos(alt) * .55 + Math.cos(ang) * .45,
+      Math.sin(alt) * .55 + Math.sin(ang) * .45, dt, speedMult);
+    if (hero.stuckTimer > 1) {
+      hero.nudgeSide *= -1;
       hero.stuckTimer = 0;
-      hero.strafeDir *= -1;
       hero.path = null;
       hero.pathTimer = 0;
     }
-  } else hero.stuckTimer = 0;
+  } else {
+    hero.stuckTimer = 0;
+  }
   return ang;
 }
 
